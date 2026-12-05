@@ -447,9 +447,10 @@ class SunView extends WatchUi.WatchFace {
         return ids;
     }
 
-    // Draws one row of fields centred on the screen. It uses the roomiest layout that fits inside
-    // the ring at that height: wide gaps, then tight gaps, then the smaller font. If even that is
-    // too wide, the row leaves out its last field and tries again, so nothing runs off the screen.
+    // Draws one row of fields centred on the screen, in the face's small Oswald font (the system
+    // fonts' zero looks like a capital O). It uses wide gaps if the row fits inside the ring at
+    // that height, then tight gaps; if it's still too wide, it leaves out its last field and tries
+    // again, so nothing runs off the screen.
     private function drawFieldRow(dc as Graphics.Dc, ids as Array<Number>, y as Number, now as Number) as Void {
         var n = ids.size();
         if (n == 0) {
@@ -459,38 +460,21 @@ class SunView extends WatchUi.WatchFace {
         for (var i = 0; i < n; i++) {
             reads.add(Fields.read(ids[i], _model, now));
         }
-        var tiny = fieldWidths(dc, reads, Graphics.FONT_TINY);
-        var xtiny = fieldWidths(dc, reads, Graphics.FONT_XTINY);
-        var avail = rowWidth(y, dc.getFontHeight(Graphics.FONT_TINY));
+        var widths = fieldWidths(dc, reads, _smallFont);
+        var avail = rowWidth(y, dc.getFontHeight(_smallFont));
         var wide = px(FIELD_GAP);
         var tight = px(FIELD_GAP_MIN);
-        var font = Graphics.FONT_XTINY;
-        var widths = xtiny;
-        var gap = tight;
-        while (n > 1) {
-            if (span(tiny, wide, n) <= avail) {
-                font = Graphics.FONT_TINY;
-                widths = tiny;
-                gap = wide;
-                break;
-            }
-            if (span(tiny, tight, n) <= avail) {
-                font = Graphics.FONT_TINY;
-                widths = tiny;
-                break;
-            }
-            if (span(xtiny, tight, n) <= avail) {
+        var gap = wide;
+        while (n > 1 && span(widths, wide, n) > avail) {
+            if (span(widths, tight, n) <= avail) {
+                gap = tight;
                 break;
             }
             n--;
         }
-        if (n == 1 && tiny[0] <= avail) {
-            font = Graphics.FONT_TINY;
-            widths = tiny;
-        }
         var x = _cx - span(widths, gap, n) / 2;
         for (var k = 0; k < n; k++) {
-            drawRead(dc, ids[k], reads[k], x + widths[k] / 2, y, font);
+            drawRead(dc, ids[k], reads[k], x + widths[k] / 2, y, _smallFont);
             x += widths[k] + gap;
         }
     }

@@ -5,7 +5,7 @@
     <string id="GroupTimeTitle">Time</string>
     <string id="GroupTimeDesc">Format, font and colours of the clock, the step goal fill and seconds. The time format also applies to the sun times.</string>
     <string id="GroupFieldsTitle">Data fields</string>
-    <string id="GroupFieldsDesc">Two rows of up to three fields under the time. Each row centres whatever it holds: set a field to None to leave it out, and the others move together. If the upper row is empty, the bottom row moves up. A row that gets too wide for the screen tightens up and uses a smaller font; if it still doesn't fit, its last fields are left out. The bottom row is the narrower one: on smaller watches it fits about two short fields. A field shows -- when the watch has no data for it.</string>
+    <string id="GroupFieldsDesc">Two rows of up to three fields under the time. Each row centres whatever it holds: set a field to None to leave it out, and the others move together. If the upper row is empty, the bottom row moves up. A row that gets too wide for the screen tightens up; if it still doesn't fit, its last fields are left out. The bottom row is the narrower one: on smaller watches it fits about two short fields. A field shows -- when the watch has no data for it.</string>
     <string id="GroupSunTitle">Sun and weather</string>
     <string id="GroupSunDesc">The row of sun times under the date, and the weather next to the date.</string>
     <string id="GroupMessagesTitle">Countdown messages</string>

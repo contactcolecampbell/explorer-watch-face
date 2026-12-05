@@ -20,13 +20,13 @@ by `screen width / 208`. System fonts already grow with the screen. The custom f
 size per screen (see Resources).
 
 **Data fields.** Six slots, three per row. Each row leaves out the slots set to None and centres
-the rest; if the upper row is empty, the bottom row moves up. `SunView.drawFieldRow` measures
-each field (icon plus text) and picks the roomiest layout that fits the chord of the circle at
-that height, inside the ring and rain marks (`rowWidth`): wide gaps, tight gaps, then
-`FONT_XTINY`. If none fits, it leaves out the row's last field and tries again. On the Forerunner
-55 the bottom row is about 107 px wide, room for two short fields; `FONT_XTINY` there is Roboto
-13 against `FONT_TINY`'s 15, so the smaller font helps little. Rows are measured every render,
-so a field can drop out while its value is long (a 5-digit step count) and come back later.
+the rest; if the upper row is empty, the bottom row moves up. Fields use the face's small Oswald
+font (the same as the countdown line), not a system font: the system fonts' zero looks like a
+capital O. `SunView.drawFieldRow` measures each field (icon plus text) and fits it into the chord
+of the circle at that height, inside the ring and rain marks (`rowWidth`): wide gaps, then tight
+gaps, then it leaves out the row's last field and tries again. On the Forerunner 55 the bottom row
+is about 107 px wide, room for two or three short fields. Rows are measured every render, so a
+field can drop out while its value is long (a 5-digit step count) and come back later.
 
 **Time.** White (or yellow) on black in a heavy 1-bit font. On a reflective MIP screen brightness
 depends on how many sub-pixels are lit: white is brightest, blue darkest, so blue is avoided for

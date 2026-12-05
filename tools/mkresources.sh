@@ -19,7 +19,8 @@ fonts() {   # fonts <dir> <screen width>
     python3 -I tools/mkfont.py fonts-src/barlowcondensed/BarlowCondensed-ExtraBold.ttf "$(px 58)" "$dir/fonts/time_barlow"
     python3 -I tools/mkfont.py fonts-src/firasanscondensed/FiraSansCondensed-ExtraBold.ttf "$(px 54)" "$dir/fonts/time_fira"
     python3 -I tools/mkfont.py "fonts-src/leaguegothic/LeagueGothic[wdth].ttf" "$(px 58)" "$dir/fonts/time_league"
-    python3 -I tools/mkfont.py "fonts-src/oswald/Oswald[wght].ttf" "$(px 14)" "$dir/fonts/small_oswald" "$ascii" --axes=700
+    # Countdown line and data fields: printable ASCII plus the degree sign for temperatures.
+    python3 -I tools/mkfont.py "fonts-src/oswald/Oswald[wght].ttf" "$(px 14)" "$dir/fonts/small_oswald" "$ascii°" --axes=700
     [[ $dir == resources ]] || cp resources/fonts/fonts.xml "$dir/fonts/fonts.xml"
 }
 

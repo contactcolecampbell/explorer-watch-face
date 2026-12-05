@@ -1,7 +1,7 @@
 info face="small_oswald" size=19 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=1,0
-common lineHeight=26 base=22 scaleW=1119 scaleH=26 pages=1 packed=0
+common lineHeight=26 base=22 scaleW=1132 scaleH=26 pages=1 packed=0
 page id=0 file="small_oswald.png"
-chars count=95
+chars count=96
 char id=32 x=0 y=0 width=6 height=1 xoffset=0 yoffset=22 xadvance=6 page=0 chnl=15
 char id=33 x=7 y=0 width=6 height=19 xoffset=0 yoffset=3 xadvance=6 page=0 chnl=15
 char id=34 x=14 y=0 width=9 height=19 xoffset=0 yoffset=3 xadvance=8 page=0 chnl=15
@@ -97,3 +97,4 @@ char id=123 x=1080 y=0 width=9 height=23 xoffset=0 yoffset=3 xadvance=9 page=0 c
 char id=124 x=1090 y=0 width=6 height=23 xoffset=0 yoffset=3 xadvance=6 page=0 chnl=15
 char id=125 x=1097 y=0 width=9 height=23 xoffset=0 yoffset=3 xadvance=9 page=0 chnl=15
 char id=126 x=1107 y=0 width=11 height=12 xoffset=0 yoffset=10 xadvance=11 page=0 chnl=15
+char id=176 x=1119 y=0 width=12 height=20 xoffset=0 yoffset=2 xadvance=12 page=0 chnl=15

@@ -87,6 +87,21 @@ that fills with your steps.
 `docs/screenshots/explorer-watch.png` (on the watch). Take more in the simulator for other
 watches if you like (`DEVICE=fenix7 ./build.sh sim`).
 
+**Hero image:** `docs/screenshots/explorer-hero.png` (1440×720).
+
+**Other form fields:**
+
+| Field | Value |
+|---|---|
+| Version | 1.0.0, raised on every upload |
+| Price | Free; no in-app purchases or trial |
+| Languages | English |
+| Website / source | https://github.com/contactcolecampbell/explorer-watch-face |
+| Support | https://github.com/contactcolecampbell/explorer-watch-face/issues |
+| Keywords | sunrise, sunset, daylight, twilight, golden hour, moon phase, weather, rain forecast, snow, steps, step goal, body battery, heart rate, data fields, 24 hour, outdoor, hiking, running |
+| ANT+ profiles | None |
+| Companion app or web service | None |
+
 ## Permissions and privacy
 
 The store shows the permissions from `manifest.xml`:
@@ -99,3 +114,12 @@ The store shows the permissions from `manifest.xml`:
 Explorer has no internet or phone communication permission. Nothing leaves the watch. It keeps
 two small items in the watch's app storage: the last location it used, and the battery drain
 rate it learns for the battery-days estimate.
+
+Privacy policy text for the form:
+
+> Explorer does not collect, send or share any personal data. It has no internet or phone
+> communication permission, so nothing leaves your watch. It reads your watch's last known
+> location to calculate sun times, and your sensor history for the data fields you choose, only
+> to draw the face. It keeps two small values in the watch's app storage: the last location it
+> used and the battery drain rate it learns for the battery-days estimate. Removing the watch face
+> deletes them.

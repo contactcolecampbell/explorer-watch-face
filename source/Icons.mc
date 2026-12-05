@@ -6,7 +6,8 @@ module Icons {
     enum {
         NONE, HEART, STEPS, BATTERY, BELL, FLAME, BOLT, WAVE, CLOCK, ROUTE, ACTIVE, DROP,
         SUN_UP, SUN_DOWN, W_SUN, W_CLOUD, W_RAIN, W_SNOW, DELTA,
-        STAIRS, MOUNTAIN, O2, GAUGE
+        STAIRS, MOUNTAIN, O2, GAUGE,
+        HEART_REST, THERMO, WIND, HUMID, MOON
     }
 
     const BLACK = 0x000000;
@@ -152,6 +153,42 @@ module Icons {
                 dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
                 dc.drawArc(x, y + 2, 5, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
                 dc.drawLine(x, y + 2, x + 3, y - 2);
+                break;
+            case HEART_REST:
+                // Outline heart: resting rather than current heart rate.
+                draw(dc, HEART, x, y, level, dim);
+                dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x - 2, y - 2, 1);
+                dc.fillCircle(x + 2, y - 2, 1);
+                dc.fillPolygon([[x - 3, y - 1], [x + 3, y - 1], [x, y + 3]]);
+                break;
+            case THERMO:
+                dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(x - 1, y - 5, 3, 7);
+                dc.setColor(RED, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x, y + 3, 3);
+                dc.fillRectangle(x, y - 2, 1, 4);
+                break;
+            case WIND:
+                dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.drawLine(x - 5, y - 3, x + 3, y - 3);
+                dc.drawLine(x - 5, y, x + 6, y);
+                dc.drawLine(x - 5, y + 3, x + 2, y + 3);
+                dc.drawLine(x + 3, y - 3, x + 4, y - 4);
+                dc.drawLine(x + 2, y + 3, x + 3, y + 4);
+                break;
+            case HUMID:
+                // Outline drop: humidity rather than chance of rain.
+                draw(dc, DROP, x, y, level, dim);
+                dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x, y + 2, 1);
+                dc.drawLine(x, y - 2, x, y + 1);
+                break;
+            case MOON:
+                dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x, y, 5);
+                dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x + 3, y - 1, 4);
                 break;
             default:
                 break;

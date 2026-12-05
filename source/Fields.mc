@@ -5,6 +5,7 @@ import Toybox.Lang;
 import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
+import Toybox.UserProfile;
 import Toybox.Weather;
 
 // Configurable data fields. Each read returns [iconId, text, level, dim]; text is "--" when
@@ -32,7 +33,14 @@ module Fields {
         FLOORS = 17,        // watches with a barometer or Pulse Ox sensor
         ALTITUDE = 18,
         PULSE_OX = 19,
-        PRESSURE = 20
+        PRESSURE = 20,
+        STEP_GOAL = 21,     // % of today's step goal
+        RESTING_HR = 22,
+        FEELS_LIKE = 23,
+        HIGH_LOW = 24,      // today's forecast high and low
+        HUMIDITY = 25,
+        WIND = 26,
+        MOON = 27           // moon illumination
     }
 
     const SLOW_S = 300;
@@ -282,6 +290,42 @@ module Fields {
                 return [Icons.O2, _pulseOx != null ? _pulseOx.format("%d") + "%" : "--", 0.0, false];
             case PRESSURE:
                 return [Icons.GAUGE, _pressure != null ? (_pressure / 100.0).toNumber().format("%d") : "--", 0.0, false];
+            case STEP_GOAL: {
+                var goal = am.stepGoal;
+                var ok = am.steps != null && goal != null && goal > 0;
+                return [Icons.STEPS, ok ? (100 * (am.steps as Number) / (goal as Number)).format("%d") + "%" : "--", 0.0, false];
+            }
+            case RESTING_HR: {
+                var p = UserProfile.getProfile();
+                var rhr = p.restingHeartRate;
+                if (rhr == null && p has :averageRestingHeartRate) {
+                    rhr = p.averageRestingHeartRate;
+                }
+                return [Icons.HEART_REST, rhr != null ? rhr.format("%d") : "--", 0.0, false];
+            }
+            case FEELS_LIKE: {
+                var w = _weather;
+                var f = (w != null && w.feelsLikeTemperature != null) ? Fmt.temp(w.feelsLikeTemperature as Numeric) : "--";
+                return [Icons.THERMO, f, 0.0, weatherStale(now)];
+            }
+            case HIGH_LOW: {
+                var w = _weather;
+                var ok = w != null && w.highTemperature != null && w.lowTemperature != null;
+                return [Icons.THERMO, ok ? Fmt.tempNum(w.highTemperature as Numeric) + "/" + Fmt.temp(w.lowTemperature as Numeric) : "--",
+                        0.0, weatherStale(now)];
+            }
+            case HUMIDITY: {
+                var w = _weather;
+                var h = (w != null && w.relativeHumidity != null) ? (w.relativeHumidity as Number).format("%d") + "%" : "--";
+                return [Icons.HUMID, h, 0.0, weatherStale(now)];
+            }
+            case WIND: {
+                var w = _weather;
+                var ws = (w != null && w has :windSpeed && w.windSpeed != null) ? Fmt.speed(w.windSpeed as Numeric) : "--";
+                return [Icons.WIND, ws, 0.0, weatherStale(now)];
+            }
+            case MOON:
+                return [Icons.MOON, Fmt.moonLit(SolarCalc.moonPhase(now)).format("%d") + "%", 0.0, false];
             case SUNRISE:
                 return [Icons.SUN_UP, Fmt.hm(model.event(SolarCalc.SUNRISE)), 0.0, false];
             case SUNSET:

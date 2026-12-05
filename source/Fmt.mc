@@ -4,17 +4,22 @@ import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 
-// Text formatting that follows the watch's 12/24 h and unit settings.
+// Text formatting: the time format setting, and the watch's unit settings.
 module Fmt {
+    // A time of day in the chosen format: 24-hour with a leading zero (the default), 24-hour,
+    // 12-hour, or whatever the watch is set to.
     function clock(h as Number, m as Number) as String {
-        if (!System.getDeviceSettings().is24Hour) {
+        var f = Settings.timeFormat();
+        if (f == Settings.TIME_WATCH) {
+            f = System.getDeviceSettings().is24Hour ? Settings.TIME_24_ZERO : Settings.TIME_12;
+        }
+        if (f == Settings.TIME_12) {
             h = h % 12;
             if (h == 0) {
                 h = 12;
             }
-            return h.format("%d") + ":" + m.format("%02d");
         }
-        return h.format("%02d") + ":" + m.format("%02d");
+        return h.format(f == Settings.TIME_24_ZERO ? "%02d" : "%d") + ":" + m.format("%02d");
     }
 
     // Local clock time of a UTC epoch, or "--:--".
@@ -47,11 +52,29 @@ module Fmt {
 
     // Celsius in, shown in the watch's units, e.g. "21°".
     function temp(c as Numeric) as String {
+        return tempNum(c) + "°";
+    }
+
+    // The same without the degree sign, e.g. "21".
+    function tempNum(c as Numeric) as String {
         var v = c.toFloat();
         if (System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE) {
             v = v * 9.0 / 5.0 + 32.0;
         }
-        return Math.round(v).toNumber().format("%d") + "°";
+        return Math.round(v).toNumber().format("%d");
+    }
+
+    // Metres per second in, "12km/h" or "8mph" by the watch's distance units.
+    function speed(ms as Numeric) as String {
+        if (System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE) {
+            return Math.round(ms.toFloat() * 2.23694).toNumber().format("%d") + "mph";
+        }
+        return Math.round(ms.toFloat() * 3.6).toNumber().format("%d") + "km/h";
+    }
+
+    // Moon phase (0 new, 0.5 full) in, the lit share of the disc in percent.
+    function moonLit(phase as Decimal) as Number {
+        return Math.round(50.0 * (1.0 - Math.cos(2.0 * Math.PI * phase))).toNumber();
     }
 
     // "8412", "12.3k"

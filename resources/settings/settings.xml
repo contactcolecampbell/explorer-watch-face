@@ -1,5 +1,13 @@
 <settings>
     <group id="GroupTime" title="@Strings.GroupTimeTitle" description="@Strings.GroupTimeDesc">
+        <setting propertyKey="@Properties.TimeFormat" title="@Strings.TimeFormatTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.TF24Zero</listEntry>
+                <listEntry value="1">@Strings.TF24</listEntry>
+                <listEntry value="2">@Strings.TF12</listEntry>
+                <listEntry value="3">@Strings.TFWatch</listEntry>
+            </settingConfig>
+        </setting>
         <setting propertyKey="@Properties.TimeFont" title="@Strings.TimeFontTitle">
             <settingConfig type="list">
                 <listEntry value="4">@Strings.FontOswald</listEntry>
@@ -43,100 +51,192 @@
             <settingConfig type="list">
                 <listEntry value="0">@Strings.FNone</listEntry>
                 <listEntry value="1">@Strings.FHeartRate</listEntry>
-                <listEntry value="2">@Strings.FSteps</listEntry>
-                <listEntry value="3">@Strings.FBatteryDays</listEntry>
-                <listEntry value="4">@Strings.FNotifications</listEntry>
-                <listEntry value="5">@Strings.FCalories</listEntry>
-                <listEntry value="6">@Strings.FDistance</listEntry>
-                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="22">@Strings.FRestingHR</listEntry>
                 <listEntry value="8">@Strings.FBodyBattery</listEntry>
                 <listEntry value="9">@Strings.FStress</listEntry>
-                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
                 <listEntry value="11">@Strings.FRecovery</listEntry>
-                <listEntry value="12">@Strings.FTemperature</listEntry>
-                <listEntry value="13">@Strings.FRainChance</listEntry>
-                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
-                <listEntry value="15">@Strings.FSunrise</listEntry>
-                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="21">@Strings.FStepGoal</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
                 <listEntry value="17">@Strings.FFloors</listEntry>
                 <listEntry value="18">@Strings.FAltitude</listEntry>
-                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="23">@Strings.FFeelsLike</listEntry>
+                <listEntry value="24">@Strings.FHighLow</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="25">@Strings.FHumidity</listEntry>
+                <listEntry value="26">@Strings.FWind</listEntry>
                 <listEntry value="20">@Strings.FPressure</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="27">@Strings.FMoon</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.Field2" title="@Strings.Field2Title">
             <settingConfig type="list">
                 <listEntry value="0">@Strings.FNone</listEntry>
                 <listEntry value="1">@Strings.FHeartRate</listEntry>
-                <listEntry value="2">@Strings.FSteps</listEntry>
-                <listEntry value="3">@Strings.FBatteryDays</listEntry>
-                <listEntry value="4">@Strings.FNotifications</listEntry>
-                <listEntry value="5">@Strings.FCalories</listEntry>
-                <listEntry value="6">@Strings.FDistance</listEntry>
-                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="22">@Strings.FRestingHR</listEntry>
                 <listEntry value="8">@Strings.FBodyBattery</listEntry>
                 <listEntry value="9">@Strings.FStress</listEntry>
-                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
                 <listEntry value="11">@Strings.FRecovery</listEntry>
-                <listEntry value="12">@Strings.FTemperature</listEntry>
-                <listEntry value="13">@Strings.FRainChance</listEntry>
-                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
-                <listEntry value="15">@Strings.FSunrise</listEntry>
-                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="21">@Strings.FStepGoal</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
                 <listEntry value="17">@Strings.FFloors</listEntry>
                 <listEntry value="18">@Strings.FAltitude</listEntry>
-                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="23">@Strings.FFeelsLike</listEntry>
+                <listEntry value="24">@Strings.FHighLow</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="25">@Strings.FHumidity</listEntry>
+                <listEntry value="26">@Strings.FWind</listEntry>
                 <listEntry value="20">@Strings.FPressure</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="27">@Strings.FMoon</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.Field3" title="@Strings.Field3Title">
             <settingConfig type="list">
                 <listEntry value="0">@Strings.FNone</listEntry>
                 <listEntry value="1">@Strings.FHeartRate</listEntry>
-                <listEntry value="2">@Strings.FSteps</listEntry>
-                <listEntry value="3">@Strings.FBatteryDays</listEntry>
-                <listEntry value="4">@Strings.FNotifications</listEntry>
-                <listEntry value="5">@Strings.FCalories</listEntry>
-                <listEntry value="6">@Strings.FDistance</listEntry>
-                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="22">@Strings.FRestingHR</listEntry>
                 <listEntry value="8">@Strings.FBodyBattery</listEntry>
                 <listEntry value="9">@Strings.FStress</listEntry>
-                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
                 <listEntry value="11">@Strings.FRecovery</listEntry>
-                <listEntry value="12">@Strings.FTemperature</listEntry>
-                <listEntry value="13">@Strings.FRainChance</listEntry>
-                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
-                <listEntry value="15">@Strings.FSunrise</listEntry>
-                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="21">@Strings.FStepGoal</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
                 <listEntry value="17">@Strings.FFloors</listEntry>
                 <listEntry value="18">@Strings.FAltitude</listEntry>
-                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="23">@Strings.FFeelsLike</listEntry>
+                <listEntry value="24">@Strings.FHighLow</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="25">@Strings.FHumidity</listEntry>
+                <listEntry value="26">@Strings.FWind</listEntry>
                 <listEntry value="20">@Strings.FPressure</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="27">@Strings.FMoon</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.Field4" title="@Strings.Field4Title">
             <settingConfig type="list">
                 <listEntry value="0">@Strings.FNone</listEntry>
                 <listEntry value="1">@Strings.FHeartRate</listEntry>
-                <listEntry value="2">@Strings.FSteps</listEntry>
-                <listEntry value="3">@Strings.FBatteryDays</listEntry>
-                <listEntry value="4">@Strings.FNotifications</listEntry>
-                <listEntry value="5">@Strings.FCalories</listEntry>
-                <listEntry value="6">@Strings.FDistance</listEntry>
-                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="22">@Strings.FRestingHR</listEntry>
                 <listEntry value="8">@Strings.FBodyBattery</listEntry>
                 <listEntry value="9">@Strings.FStress</listEntry>
-                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
                 <listEntry value="11">@Strings.FRecovery</listEntry>
-                <listEntry value="12">@Strings.FTemperature</listEntry>
-                <listEntry value="13">@Strings.FRainChance</listEntry>
-                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
-                <listEntry value="15">@Strings.FSunrise</listEntry>
-                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="21">@Strings.FStepGoal</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
                 <listEntry value="17">@Strings.FFloors</listEntry>
                 <listEntry value="18">@Strings.FAltitude</listEntry>
-                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="23">@Strings.FFeelsLike</listEntry>
+                <listEntry value="24">@Strings.FHighLow</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="25">@Strings.FHumidity</listEntry>
+                <listEntry value="26">@Strings.FWind</listEntry>
                 <listEntry value="20">@Strings.FPressure</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="27">@Strings.FMoon</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Field5" title="@Strings.Field5Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FNone</listEntry>
+                <listEntry value="1">@Strings.FHeartRate</listEntry>
+                <listEntry value="22">@Strings.FRestingHR</listEntry>
+                <listEntry value="8">@Strings.FBodyBattery</listEntry>
+                <listEntry value="9">@Strings.FStress</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="11">@Strings.FRecovery</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="21">@Strings.FStepGoal</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="17">@Strings.FFloors</listEntry>
+                <listEntry value="18">@Strings.FAltitude</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="23">@Strings.FFeelsLike</listEntry>
+                <listEntry value="24">@Strings.FHighLow</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="25">@Strings.FHumidity</listEntry>
+                <listEntry value="26">@Strings.FWind</listEntry>
+                <listEntry value="20">@Strings.FPressure</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="27">@Strings.FMoon</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Field6" title="@Strings.Field6Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FNone</listEntry>
+                <listEntry value="1">@Strings.FHeartRate</listEntry>
+                <listEntry value="22">@Strings.FRestingHR</listEntry>
+                <listEntry value="8">@Strings.FBodyBattery</listEntry>
+                <listEntry value="9">@Strings.FStress</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="11">@Strings.FRecovery</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="21">@Strings.FStepGoal</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="17">@Strings.FFloors</listEntry>
+                <listEntry value="18">@Strings.FAltitude</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="23">@Strings.FFeelsLike</listEntry>
+                <listEntry value="24">@Strings.FHighLow</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="25">@Strings.FHumidity</listEntry>
+                <listEntry value="26">@Strings.FWind</listEntry>
+                <listEntry value="20">@Strings.FPressure</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="27">@Strings.FMoon</listEntry>
             </settingConfig>
         </setting>
     </group>

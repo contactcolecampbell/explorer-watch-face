@@ -3,9 +3,9 @@
 
     <!-- Settings groups -->
     <string id="GroupTimeTitle">Time</string>
-    <string id="GroupTimeDesc">Font and colours of the clock, the step goal fill and seconds.</string>
+    <string id="GroupTimeDesc">Format, font and colours of the clock, the step goal fill and seconds. The time format also applies to the sun times.</string>
     <string id="GroupFieldsTitle">Data fields</string>
-    <string id="GroupFieldsDesc">Fields 1 to 3 share the upper row and field 4 has the bottom row. Rows close up around empty fields. A field shows -- when the watch has no data for it.</string>
+    <string id="GroupFieldsDesc">Two rows of up to three fields under the time. Each row centres whatever it holds: set a field to None to leave it out, and the others move together. If the upper row is empty, the bottom row moves up. A row that gets too wide for the screen tightens up and uses a smaller font; if it still doesn't fit, its last fields are left out. The bottom row is the narrower one: on smaller watches it fits about two short fields. A field shows -- when the watch has no data for it.</string>
     <string id="GroupSunTitle">Sun and weather</string>
     <string id="GroupSunDesc">The row of sun times under the date, and the weather next to the date.</string>
     <string id="GroupMessagesTitle">Countdown messages</string>
@@ -18,6 +18,11 @@
     <string id="GroupLocationDesc">Sun times for a place you choose, in decimal degrees. North and east are positive.</string>
 
     <!-- Time -->
+    <string id="TimeFormatTitle">Time format</string>
+    <string id="TF24Zero">24-hour, 09:05</string>
+    <string id="TF24">24-hour, 9:05</string>
+    <string id="TF12">12-hour, 9:05</string>
+    <string id="TFWatch">Same as the watch</string>
     <string id="TimeFontTitle">Time font</string>
     <string id="FontOswald">Oswald SemiBold</string>
     <string id="FontLeague">League Gothic</string>
@@ -38,10 +43,12 @@
     <string id="ShowSecondsTitle">Seconds after a wrist raise</string>
 
     <!-- Data fields -->
-    <string id="Field1Title">Field 1 (upper row, left)</string>
-    <string id="Field2Title">Field 2 (upper row, middle)</string>
-    <string id="Field3Title">Field 3 (upper row, right)</string>
-    <string id="Field4Title">Field 4 (bottom row)</string>
+    <string id="Field1Title">Upper row, field 1</string>
+    <string id="Field2Title">Upper row, field 2</string>
+    <string id="Field3Title">Upper row, field 3</string>
+    <string id="Field4Title">Bottom row, field 1</string>
+    <string id="Field5Title">Bottom row, field 2</string>
+    <string id="Field6Title">Bottom row, field 3</string>
     <string id="FNone">None</string>
     <string id="FHeartRate">Heart rate</string>
     <string id="FSteps">Steps</string>
@@ -63,6 +70,13 @@
     <string id="FAltitude">Altitude</string>
     <string id="FPulseOx">Pulse Ox</string>
     <string id="FPressure">Pressure (hPa)</string>
+    <string id="FStepGoal">Step goal (%)</string>
+    <string id="FRestingHR">Resting heart rate</string>
+    <string id="FFeelsLike">Feels like</string>
+    <string id="FHighLow">Today's high / low</string>
+    <string id="FHumidity">Humidity</string>
+    <string id="FWind">Wind speed</string>
+    <string id="FMoon">Moon (% lit)</string>
 
     <!-- Sun and weather -->
     <string id="SunTimesTitle">Sun times row</string>

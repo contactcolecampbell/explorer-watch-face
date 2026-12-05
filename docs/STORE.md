@@ -60,14 +60,17 @@ that fills with your steps.
 > "4h40m of light", "Dark in 34m".
 >
 > Also on the face: sunrise and sunset (or civil dawn and dusk), the date and weather, seconds
-> after a wrist raise, and four data fields. Choose from heart rate, Body Battery, battery days,
-> steps, stress, calories, distance, active minutes, notifications, recovery time, temperature,
-> chance of rain, day length change, sunrise, sunset, floors, altitude, Pulse Ox and pressure.
+> after a wrist raise, and up to six data fields in two rows. Choose from heart rate, resting
+> heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %, distance,
+> calories, active minutes, floors, altitude, battery days or %, notifications, temperature,
+> feels like, today's high and low, chance of rain, humidity, wind, pressure, sunrise, sunset, day
+> length change and moon. Each row centres on the fields it holds.
 >
 > Settings in the Connect IQ app or Garmin Express:
 > - which sun phases colour the ring, and which countdown messages appear
-> - time font and colours, ring width, hour marks, moon, rain and snow marks
-> - the four data fields
+> - time format (24-hour with a leading zero by default, or 12-hour), font and colours
+> - ring width, hour marks, moon, rain and snow marks
+> - up to six data fields, three per row (set any to None)
 > - a fixed location instead of following the watch
 >
 > Explorer follows you when you travel: it uses the newest location your watch knows, from your
@@ -83,11 +86,17 @@ that fills with your steps.
 
 **What's new (1.0.0):** First release.
 
-**Screenshots:** `docs/screenshots/explorer-face.png` (the face alone) and
-`docs/screenshots/explorer-watch.png` (on the watch). Take more in the simulator for other
-watches if you like (`DEVICE=fenix7 ./build.sh sim`).
+**Screenshots** (each under the store's 150 KB limit): `docs/screenshots/explorer-watch.png` (on
+the watch), `explorer-face.png` (the face alone) and `explorer-fields.png` (two rows of fields,
+with resting heart rate and the moon) and `explorer-fenix7.png` (a fēnix 7 with six fields). Take more in the simulator for other watches if you like
+(`DEVICE=fenix7 ./build.sh sim`).
 
-**Hero image:** `docs/screenshots/explorer-hero.png` (1440×720).
+**Hero image:** `docs/screenshots/explorer-hero.png` (1440×720). **Cover image:**
+`docs/screenshots/explorer-cover.png` (500×500).
+
+**Icons for the store on the watch** (128×128): `docs/screenshots/explorer-icon-64.png` for
+"Device 64 Color" (only Garmin's 64 palette colours) and `explorer-icon-24bit.png` for "Device 24
+bit Color".
 
 **Other form fields:**
 
@@ -110,6 +119,7 @@ The store shows the permissions from `manifest.xml`:
   GPS.
 - **Sensor history:** reads Body Battery, stress, altitude, Pulse Ox and pressure history for the
   data fields.
+- **User profile:** reads your resting heart rate for the resting heart rate field.
 
 Explorer has no internet or phone communication permission. Nothing leaves the watch. It keeps
 two small items in the watch's app storage: the last location it used, and the battery drain
@@ -119,7 +129,7 @@ Privacy policy text for the form:
 
 > Explorer does not collect, send or share any personal data. It has no internet or phone
 > communication permission, so nothing leaves your watch. It reads your watch's last known
-> location to calculate sun times, and your sensor history for the data fields you choose, only
-> to draw the face. It keeps two small values in the watch's app storage: the last location it
+> location to calculate sun times, and your sensor history and resting heart rate for the data
+> fields you choose, only to draw the face. It keeps two small values in the watch's app storage: the last location it
 > used and the battery drain rate it learns for the battery-days estimate. Removing the watch face
 > deletes them.

@@ -1,5 +1,6 @@
 <properties>
     <property id="TimeFont" type="number">4</property>
+    <property id="TimeFormat" type="number">0</property>
     <property id="TimeColor" type="number">16777215</property>
     <property id="AccentColor" type="number">16776960</property>
     <property id="StepStyle" type="number">0</property>
@@ -8,6 +9,8 @@
     <property id="Field2" type="number">8</property>
     <property id="Field3" type="number">3</property>
     <property id="Field4" type="number">2</property>
+    <property id="Field5" type="number">0</property>
+    <property id="Field6" type="number">0</property>
     <property id="SunTimes" type="number">1</property>
     <property id="ShowWeather" type="boolean">true</property>
     <property id="MsgSunrise" type="boolean">true</property>

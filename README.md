@@ -8,8 +8,8 @@ fills up as you walk towards your step goal, and big digits keep it easy to read
 
 ![Explorer on a Forerunner 55 in the Connect IQ simulator](docs/screenshots/explorer-watch.png)
 
-*Simulator screenshot on a Forerunner 55, with demo steps (64 % of the goal) and a demo
-rain-then-snow forecast. Weather, location and the other fields are the simulator's sample data.*
+*Simulator screenshot on a Forerunner 55. Weather, location and the fields are the simulator's
+sample data.*
 
 ## Features
 
@@ -23,9 +23,13 @@ rain-then-snow forecast. Weather, location and the other fields are the simulato
 - **Smart countdown.** One line that changes through the day: "Sunrise in 1h20m", "4h40m of
   light", "Dark in 34m". Each message can be turned off.
 - **Sun times, date and weather.** Sunrise and sunset or civil dawn and dusk.
-- **Four data fields.** Heart rate, Body Battery, battery days, steps, stress, calories,
-  distance, active minutes, notifications, recovery time, temperature, chance of rain, day
-  length change, sunrise, sunset, floors, altitude, Pulse Ox or pressure.
+- **Up to six data fields** in two rows of three, each row centred on what it holds: heart
+  rate, resting heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %,
+  distance, calories, active minutes, floors, altitude, battery days or %, notifications,
+  temperature, feels like, today's high and low, chance of rain, humidity, wind, pressure,
+  sunrise, sunset, day length change or moon.
+- **24-hour time with a leading zero** by default (09:05), or 24-hour without it, 12-hour, or
+  whatever the watch is set to.
 - **Seconds after a wrist raise**, then gone again to save battery.
 - **Follows you when you travel.** It uses the newest location the watch knows (your last
   activity, or the weather location from your phone), or a fixed place you set.

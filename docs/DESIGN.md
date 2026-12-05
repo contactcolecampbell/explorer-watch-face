@@ -11,13 +11,22 @@ Forerunner 55 (208×208, 8 colours) and scales to the bigger round MIP screens.
          ▲06:42      ▼17:58          sun times (sunrise/sunset or civil dawn/dusk)
      1x      21:47      34           time; goals met on the left, seconds on the right
           4h40m of light             smart countdown
-        ♥ 62   ⚡ 88   ▭ 7d           fields 1-3
-              👣 8.4k                 field 4
+        ♥ 62   ⚡ 88   ▭ 7d           fields 1-3 (upper row)
+              👣 8.4k                 fields 4-6 (bottom row)
 ```
 
 Row positions are in `SunView.mc`, in pixels of the 208 px design; `y()` and `px()` scale them
 by `screen width / 208`. System fonts already grow with the screen. The custom fonts come in one
 size per screen (see Resources).
+
+**Data fields.** Six slots, three per row. Each row leaves out the slots set to None and centres
+the rest; if the upper row is empty, the bottom row moves up. `SunView.drawFieldRow` measures
+each field (icon plus text) and picks the roomiest layout that fits the chord of the circle at
+that height, inside the ring and rain marks (`rowWidth`): wide gaps, tight gaps, then
+`FONT_XTINY`. If none fits, it leaves out the row's last field and tries again. On the Forerunner
+55 the bottom row is about 107 px wide, room for two short fields; `FONT_XTINY` there is Roboto
+13 against `FONT_TINY`'s 15, so the smaller font helps little. Rows are measured every render,
+so a field can drop out while its value is long (a 5-digit step count) and come back later.
 
 **Time.** White (or yellow) on black in a heavy 1-bit font. On a reflective MIP screen brightness
 depends on how many sub-pixels are lit: white is brightest, blue darkest, so blue is avoided for
@@ -89,8 +98,8 @@ zone, so travel and DST work.
 - Battery days come from `System.Stats.batteryInDays` where the watch has it. Otherwise the face
   learns the drain rate itself (`Fields.batteryEstimate`).
 
-Measured in the simulator (debug build, memory used of the face's limit): Forerunner 55 72 of
-94 kB; Forerunner 245 52 of 94 kB; fēnix 6 53 of 110 kB; fēnix 6X Pro 53 of 127 kB; fēnix 7,
+Measured in the simulator (debug build, memory used of the face's limit): Forerunner 55 76 of
+94 kB, with 41.8 kB free when the frame is made against the 38 kB it needs (frame plus 16 kB); Forerunner 245 52 of 94 kB; fēnix 6 53 of 110 kB; fēnix 6X Pro 53 of 127 kB; fēnix 7,
 Forerunner 255S and Enduro 3 about 38 of 127 kB; vívoactive 4S 100 of 520 kB.
 
 ## Settings
@@ -100,8 +109,8 @@ installed from the Connect IQ Store (or its beta), not side-loaded.
 
 | Group | Settings |
 |---|---|
-| Time | font, time colour, accent colour, step goal fill, seconds after a wrist raise |
-| Data fields | fields 1-3 (upper row), field 4 (bottom row) |
+| Time | format (24 h with leading zero by default; also used for sun times), font, time colour, accent colour, step goal fill, seconds after a wrist raise |
+| Data fields | fields 1-3 (upper row), fields 4-6 (bottom row) |
 | Sun and weather | sun times row, weather next to the date |
 | Countdown messages | sunrise, daylight and dark messages (checkboxes), daylight end (sunset or civil dusk) |
 | Sky ring (switch) | width, hour marks, moon phase, dim at night, rain and snow marks |

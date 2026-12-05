@@ -6,6 +6,7 @@ import Toybox.Lang;
 module Settings {
     enum { FONT_BARLOW = 0, FONT_FIRA = 1, FONT_SYSTEM = 2, FONT_LEAGUE = 3, FONT_OSWALD = 4 }
     enum { STEPS_CLOCK = 0, STEPS_OFF = 2 }   // 1 was the old goal bar
+    enum { TIME_24_ZERO = 0, TIME_24 = 1, TIME_12 = 2, TIME_WATCH = 3 }
 
     var _loaded as Boolean = false;
     var _ringWidth as Number = 6;
@@ -18,10 +19,11 @@ module Settings {
     var _timeColor as Number = 0xFFFFFF;
     var _accentColor as Number = 0xFFFF00;
     var _timeFont as Number = FONT_OSWALD;
+    var _timeFormat as Number = TIME_24_ZERO;
     var _sunTimesCivil as Boolean = true;
     var _countdownToCivil as Boolean = false;
     var _showWeather as Boolean = true;
-    var _fields as Array<Number> = [1, 8, 3, 2] as Array<Number>;
+    var _fields as Array<Number> = [1, 8, 3, 2, 0, 0] as Array<Number>;
     var _stepStyle as Number = STEPS_CLOCK;
     var _rainMarks as Boolean = true;
     var _showSeconds as Boolean = true;
@@ -44,13 +46,15 @@ module Settings {
         _timeColor = num("TimeColor", 0xFFFFFF);
         _accentColor = num("AccentColor", 0xFFFF00);
         _timeFont = num("TimeFont", FONT_OSWALD);
+        _timeFormat = num("TimeFormat", TIME_24_ZERO);
         _sunTimesCivil = num("SunTimes", 1) == 1;
         _countdownToCivil = num("CountdownTarget", 0) == 1;
         _showWeather = bool("ShowWeather", true);
         _stepStyle = num("StepStyle", STEPS_CLOCK);
         _rainMarks = bool("RainMarks", true);
         _showSeconds = bool("ShowSeconds", true);
-        _fields = [num("Field1", 1), num("Field2", 8), num("Field3", 3), num("Field4", 2)] as Array<Number>;
+        _fields = [num("Field1", 1), num("Field2", 8), num("Field3", 3),
+                   num("Field4", 2), num("Field5", 0), num("Field6", 0)] as Array<Number>;
         _manual = null;
         if (bool("UseManualLocation", false)) {
             _manual = [dbl("ManualLat", 0.0d), dbl("ManualLon", 0.0d)] as Array<Numeric>;
@@ -116,6 +120,7 @@ module Settings {
     function timeColor() as Number { ensure(); return _timeColor; }
     function accentColor() as Number { ensure(); return _accentColor; }
     function timeFont() as Number { ensure(); return _timeFont; }
+    function timeFormat() as Number { ensure(); return _timeFormat; }
     function sunTimesCivil() as Boolean { ensure(); return _sunTimesCivil; }
     function countdownToCivil() as Boolean { ensure(); return _countdownToCivil; }
     function showWeather() as Boolean { ensure(); return _showWeather; }

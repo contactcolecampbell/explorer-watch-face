@@ -188,3 +188,14 @@ function countdownMessagesFollowTicks(logger as Test.Logger) as Boolean {
         && !Sky.messageShown(Sky.CD_NO_SUNRISE, Sky.MSG_DARK)
         && !Sky.messageShown(Sky.CD_NONE, all);
 }
+
+(:test)
+function moonLitFollowsPhase(logger as Test.Logger) as Boolean {
+    // New moon dark, quarters half lit, full moon fully lit.
+    var got = [Fmt.moonLit(0.0), Fmt.moonLit(0.25), Fmt.moonLit(0.5), Fmt.moonLit(0.75), Fmt.moonLit(0.1)];
+    var ok = got[0] == 0 && got[1] == 50 && got[2] == 100 && got[3] == 50 && got[4] == 10;
+    if (!ok) {
+        logger.error("moon lit " + got);
+    }
+    return ok;
+}

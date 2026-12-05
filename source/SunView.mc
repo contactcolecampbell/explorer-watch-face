@@ -21,8 +21,9 @@ class SunView extends WatchUi.WatchFace {
     private const TIME_Y = 96;
     private const ROW_COUNT_Y = 136;
     private const ROW_A_Y = 155;     // fields 1-3
-    private const ROW_B_Y = 174;     // field 4
+    private const ROW_B_Y = 174;     // fields 4-6
     private const FIELD_GAP = 12;    // between neighbouring fields of a row
+    private const FIELD_GAP_MIN = 6; // tighter gap when a row is too wide for the screen
     private const SIDE_DY = 20;      // seconds and goal count sit this far below the time's centre
     private const FRAME_HEADROOM = 16384;   // memory to keep free for drawing after the frame
 
@@ -202,7 +203,7 @@ class SunView extends WatchUi.WatchFace {
     (:debug)
     private function logMemory() as Void {
         var st = System.getSystemStats();
-        System.println("mem used " + st.usedMemory + " of " + st.totalMemory + ", location " + (_model.hasData() ? _model.lat + "," + _model.lon : "none")
+        System.println("mem used " + st.usedMemory + " of " + st.totalMemory + (_frame != null || _frameRef != null ? ", frame" : ", no frame") + ", location " + (_model.hasData() ? _model.lat + "," + _model.lon : "none")
                        + ", body battery " + Fields._bodyBattery + ", stress " + Fields._stress);
     }
 
@@ -408,39 +409,108 @@ class SunView extends WatchUi.WatchFace {
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
-    // Fields 1-3 on the upper row, field 4 on the bottom row. Each row is centred as a group on
-    // the fields' real widths; empty slots close up.
+    // Fields 1-3 on the upper row and 4-6 on the bottom row. Each row centres the fields it has
+    // on their real widths, so it re-centres whenever a field is added, removed or changes
+    // width. If the upper row is empty, the bottom row moves up into its place.
     private function drawFields(dc as Graphics.Dc, now as Number) as Void {
-        drawFieldRow(dc, [Settings.field(0), Settings.field(1), Settings.field(2)] as Array<Number>, y(ROW_A_Y), now);
-        drawFieldRow(dc, [Settings.field(3)] as Array<Number>, y(ROW_B_Y), now);
+        var a = rowFields(0);
+        var b = rowFields(3);
+        if (a.size() == 0) {
+            a = b;
+            b = [] as Array<Number>;
+        }
+        drawFieldRow(dc, a, y(ROW_A_Y), now);
+        drawFieldRow(dc, b, y(ROW_B_Y), now);
     }
 
-    private function drawFieldRow(dc as Graphics.Dc, ids as Array<Number>, y as Number, now as Number) as Void {
-        var used = [] as Array<Number>;
-        var reads = [] as Array<Array>;
-        var widths = [] as Array<Number>;
-        var total = 0;
-        for (var i = 0; i < ids.size(); i++) {
-            if (ids[i] == Fields.NONE) {
-                continue;
+    // The fields set for one row (slots from..from+2), leaving out the ones set to None.
+    private function rowFields(from as Number) as Array<Number> {
+        var ids = [] as Array<Number>;
+        for (var i = from; i < from + 3; i++) {
+            if (Settings.field(i) != Fields.NONE) {
+                ids.add(Settings.field(i));
             }
-            var f = Fields.read(ids[i], _model, now);
-            var w = Icons.SPACE + dc.getTextWidthInPixels(f[1] as String, Graphics.FONT_TINY);
-            total += (used.size() > 0 ? FIELD_GAP : 0) + w;
-            used.add(ids[i]);
-            reads.add(f);
-            widths.add(w);
         }
-        var x = _cx - total / 2;
-        for (var k = 0; k < used.size(); k++) {
-            drawRead(dc, used[k], reads[k], x + widths[k] / 2, y);
-            x += widths[k] + FIELD_GAP;
+        return ids;
+    }
+
+    // Draws one row of fields centred on the screen. It uses the roomiest layout that fits inside
+    // the ring at that height: wide gaps, then tight gaps, then the smaller font. If even that is
+    // too wide, the row leaves out its last field and tries again, so nothing runs off the screen.
+    private function drawFieldRow(dc as Graphics.Dc, ids as Array<Number>, y as Number, now as Number) as Void {
+        var n = ids.size();
+        if (n == 0) {
+            return;
         }
+        var reads = [] as Array<Array>;
+        for (var i = 0; i < n; i++) {
+            reads.add(Fields.read(ids[i], _model, now));
+        }
+        var tiny = fieldWidths(dc, reads, Graphics.FONT_TINY);
+        var xtiny = fieldWidths(dc, reads, Graphics.FONT_XTINY);
+        var avail = rowWidth(y, dc.getFontHeight(Graphics.FONT_TINY));
+        var wide = px(FIELD_GAP);
+        var tight = px(FIELD_GAP_MIN);
+        var font = Graphics.FONT_XTINY;
+        var widths = xtiny;
+        var gap = tight;
+        while (n > 1) {
+            if (span(tiny, wide, n) <= avail) {
+                font = Graphics.FONT_TINY;
+                widths = tiny;
+                gap = wide;
+                break;
+            }
+            if (span(tiny, tight, n) <= avail) {
+                font = Graphics.FONT_TINY;
+                widths = tiny;
+                break;
+            }
+            if (span(xtiny, tight, n) <= avail) {
+                break;
+            }
+            n--;
+        }
+        if (n == 1 && tiny[0] <= avail) {
+            font = Graphics.FONT_TINY;
+            widths = tiny;
+        }
+        var x = _cx - span(widths, gap, n) / 2;
+        for (var k = 0; k < n; k++) {
+            drawRead(dc, ids[k], reads[k], x + widths[k] / 2, y, font);
+            x += widths[k] + gap;
+        }
+    }
+
+    private function fieldWidths(dc as Graphics.Dc, reads as Array<Array>, font as Graphics.FontType) as Array<Number> {
+        var w = [] as Array<Number>;
+        for (var i = 0; i < reads.size(); i++) {
+            w.add(Icons.SPACE + dc.getTextWidthInPixels(reads[i][1] as String, font));
+        }
+        return w;
+    }
+
+    // Width of the first n fields of a row, with a gap between each pair.
+    private function span(widths as Array<Number>, gap as Number, n as Number) as Number {
+        var t = gap * (n - 1);
+        for (var i = 0; i < n; i++) {
+            t += widths[i];
+        }
+        return t;
+    }
+
+    // Usable width of a text row at y, inside the ring and the rain marks. The digits' far edge
+    // (about 0.3 of the font height from the row centre) must stay inside the circle.
+    private function rowWidth(y as Number, fontH as Number) as Number {
+        var r = _outer - ringWidth() - 4;
+        var dy = (y - _cy).abs() + fontH * 3 / 10;
+        return dy < r ? (2.0 * Math.sqrt((r * r - dy * dy).toFloat())).toNumber() : 0;
     }
 
     // A field already read with Fields.read, as icon and text centred on x.
-    private function drawRead(dc as Graphics.Dc, id as Number, f as Array, x as Number, y as Number) as Void {
-        iconText(dc, f[0] as Number, f[1] as String, x, y, Graphics.FONT_TINY,
+    private function drawRead(dc as Graphics.Dc, id as Number, f as Array, x as Number, y as Number,
+                              font as Graphics.FontType) as Void {
+        iconText(dc, f[0] as Number, f[1] as String, x, y, font,
                  (f[3] as Boolean) && id != Fields.NOTIFICATIONS ? CYAN : WHITE, f[2] as Float, f[3] as Boolean);
     }
 

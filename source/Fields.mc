@@ -121,7 +121,7 @@ module Fields {
                 _pressure = sampleF(SensorHistory.getPressureHistory(recent()));
             }
         }
-        _weather = (Toybox has :Weather) ? Weather.getCurrentConditions() : null;
+        _weather = currentWeather();
         refreshRain(now);
         updateBattery(now);
     }
@@ -187,12 +187,45 @@ module Fields {
         }
     }
 
+    (:nodemo)
+    function currentWeather() as Weather.CurrentConditions? {
+        return (Toybox has :Weather) ? Weather.getCurrentConditions() : null;
+    }
+
+    (:nodemo)
     function rainHours() as Array<Number> {
         return _rain;
     }
 
+    (:nodemo)
     function snowHours() as Array<Boolean> {
         return _snow;
+    }
+
+    (:nodemo)
+    function steps(am as ActivityMonitor.Info) as Number? {
+        return am.steps;
+    }
+
+    // Demo build: scripted weather, rain marks and steps (see demo/Demo.mc).
+    (:demo)
+    function currentWeather() as Weather.CurrentConditions? {
+        return Demo.weather(Weather.getCurrentConditions());
+    }
+
+    (:demo)
+    function rainHours() as Array<Number> {
+        return Demo.rain();
+    }
+
+    (:demo)
+    function snowHours() as Array<Boolean> {
+        return Demo.snow();
+    }
+
+    (:demo)
+    function steps(am as ActivityMonitor.Info) as Number? {
+        return Demo.steps(am);
     }
 
     function weather() as Weather.CurrentConditions? {
@@ -200,6 +233,12 @@ module Fields {
     }
 
     // Weather older than 2 hours is shown dimmed.
+    (:demo)
+    function weatherStale(now as Number) as Boolean {
+        return false;
+    }
+
+    (:nodemo)
     function weatherStale(now as Number) as Boolean {
         if (_weather == null || _weather.observationTime == null) {
             return true;
@@ -229,8 +268,10 @@ module Fields {
                 var hr = heartRate();
                 return [Icons.HEART, hr != null ? hr.format("%d") : "--", 0.0, false];
             }
-            case STEPS:
-                return [Icons.STEPS, am.steps != null ? Fmt.kilo(am.steps as Number) : "--", 0.0, false];
+            case STEPS: {
+                var st = steps(am);
+                return [Icons.STEPS, st != null ? Fmt.kilo(st) : "--", 0.0, false];
+            }
             case BATTERY_DAYS: {
                 var level = stats.battery / 100.0;
                 var d = (stats has :batteryInDays && stats.batteryInDays != null) ? stats.batteryInDays : _batteryDays;
@@ -292,8 +333,9 @@ module Fields {
                 return [Icons.GAUGE, _pressure != null ? (_pressure / 100.0).toNumber().format("%d") : "--", 0.0, false];
             case STEP_GOAL: {
                 var goal = am.stepGoal;
-                var ok = am.steps != null && goal != null && goal > 0;
-                return [Icons.STEPS, ok ? (100 * (am.steps as Number) / (goal as Number)).format("%d") + "%" : "--", 0.0, false];
+                var st = steps(am);
+                var ok = st != null && goal != null && goal > 0;
+                return [Icons.STEPS, ok ? (100 * (st as Number) / (goal as Number)).format("%d") + "%" : "--", 0.0, false];
             }
             case RESTING_HR: {
                 var p = UserProfile.getProfile();

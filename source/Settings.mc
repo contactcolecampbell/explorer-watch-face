@@ -127,6 +127,12 @@ module Settings {
     function stepStyle() as Number { ensure(); return _stepStyle; }
     function rainMarks() as Boolean { ensure(); return _rainMarks; }
     function showSeconds() as Boolean { ensure(); return _showSeconds; }
+    (:nodemo)
     function field(i as Number) as Number { ensure(); return _fields[i]; }
+    (:nodemo)
     function manualLocation() as Array<Numeric>? { ensure(); return _manual; }
+    (:demo)
+    function field(i as Number) as Number { return Demo.field(i); }
+    (:demo)
+    function manualLocation() as Array<Numeric>? { return Demo.location(); }
 }

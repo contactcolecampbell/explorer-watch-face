@@ -66,6 +66,7 @@ and for the SDK in the SDK Manager's settings (or set `CIQ_SDK`).
     ./build.sh install    # release build, copy it to a watch plugged in over USB
     ./build.sh package    # bin/explorer.iq for the Connect IQ Store
     ./build.sh beta       # bin/explorer-beta.iq, the same face under a private beta app ID
+    ./build.sh demo       # a scripted day in the simulator, used for the store video
 
 `DEVICE=fenix7 ./build.sh sim` picks another watch. On Linux the simulator needs a desktop
 session; output goes to `bin/simulator.log`. On KDE Plasma, `CIQ_SIM_HIDDEN=1 ./build.sh test`

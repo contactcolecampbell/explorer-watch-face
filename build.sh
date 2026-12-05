@@ -7,6 +7,7 @@
 #   ./build.sh beta       bin/explorer-beta.iq: the store package under the beta app ID
 #   ./build.sh package    bin/explorer.iq: the store package for the public release
 #   ./build.sh install    release build, then copy it to a watch mounted over USB
+#   ./build.sh demo       a scripted day in the simulator, for the store video (never shipped)
 # DEVICE=<product id> picks another watch from manifest.xml for release, sim, test and install.
 # CIQ_SIM_HIDDEN=1 runs the simulator off-screen (KDE Plasma), so tests don't take focus.
 set -euo pipefail
@@ -18,8 +19,8 @@ BETA_ID=68117ef3e098420ba0bf8df2694d1f53
 
 mode="${1:-release}"
 case $mode in
-    release|sim|test|all|beta|package|install) ;;
-    *) echo "Unknown mode '$mode'. Use: release, sim, test, all, beta, package or install." >&2; exit 2 ;;
+    release|sim|test|all|beta|package|install|demo) ;;
+    *) echo "Unknown mode '$mode'. Use: release, sim, test, all, beta, package, install or demo." >&2; exit 2 ;;
 esac
 
 sdk="${CIQ_SDK:-}"
@@ -122,6 +123,20 @@ case $mode in
         sed "s/$prod_id/$BETA_ID/" manifest.xml >bin/beta-project/manifest.xml
         "$sdk/bin/monkeyc" -f bin/beta-project/monkey.jungle -y "$key" -w -e -o bin/explorer-beta.iq -r
         echo "Beta: upload bin/explorer-beta.iq at https://apps.garmin.com/developer/ with \"Beta App\" ticked (see docs/STORE.md)."
+        ;;
+    demo)
+        # A copy of the project with the demo code in, run as a watch app so a timer can redraw it.
+        rm -rf bin/demo-project
+        mkdir -p bin/demo-project
+        cp -r monkey.jungle source test device demo resources resources-* bin/demo-project/
+        sed -i -e 's/excludeAnnotations = demo/excludeAnnotations = nodemo/' \
+            -e 's/^\(base\|fr55\)\.sourcePath = \(.*\)$/\1.sourcePath = \2;demo/' bin/demo-project/monkey.jungle
+        # Its own app ID too, so the simulator doesn't run a cached copy of the face instead.
+        sed -e 's/type="watchface"/type="watch-app"/' -e 's/id="[0-9a-f]\{32\}"/id="de30de30de30de30de30de30de30de30"/' \
+            manifest.xml >bin/demo-project/manifest.xml
+        "$sdk/bin/monkeyc" -f bin/demo-project/monkey.jungle -y "$key" -w -d "$dev" -o bin/explorer-demo.prg
+        start_sim
+        "$sdk/bin/monkeydo" bin/explorer-demo.prg "$dev"
         ;;
 esac
 

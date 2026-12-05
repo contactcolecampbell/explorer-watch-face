@@ -140,22 +140,36 @@ class SunView extends WatchUi.WatchFace {
         _dirty = true;
     }
 
+    (:nodemo)
     function onUpdate(dc as Graphics.Dc) as Void {
         var clock = System.getClockTime();
         var minute = clock.hour * 60 + clock.min;
+        var now = Time.now().value();
         var frame = frame();
         if (frame == null) {
-            render(dc, clock, minute);
+            render(dc, clock, minute, now);
             drawSeconds(dc, clock);
             return;
         }
         if (_dirty || minute != _frameMinute) {
-            render(frame.getDc(), clock, minute);
+            render(frame.getDc(), clock, minute, now);
             _frameMinute = minute;
             _dirty = false;
         }
         dc.drawBitmap(0, 0, frame);
         drawSeconds(dc, clock);
+    }
+
+    // Demo build: the next frame of the scripted day, drawn straight to the screen.
+    (:demo)
+    function onUpdate(dc as Graphics.Dc) as Void {
+        Demo.start();
+        var minute = Demo.minute();
+        var clock = System.getClockTime();
+        clock.hour = minute / 60;
+        clock.min = minute % 60;
+        render(dc, clock, minute, Demo.epoch());
+        System.println("demo frame " + Demo.frame());
     }
 
     // Seconds only while awake: the system already redraws every second for a few seconds after
@@ -177,8 +191,7 @@ class SunView extends WatchUi.WatchFace {
         WatchUi.requestUpdate();
     }
 
-    private function render(dc as Graphics.Dc, clock as System.ClockTime, minute as Number) as Void {
-        var now = Time.now().value();
+    private function render(dc as Graphics.Dc, clock as System.ClockTime, minute as Number, now as Number) as Void {
         var force = now - _lastLocationCheck >= LOCATION_CHECK_S;
         if (force) {
             _lastLocationCheck = now;
@@ -308,7 +321,7 @@ class SunView extends WatchUi.WatchFace {
     // Today's steps as a share of the step goal (1.5 = one and a half goals), or null.
     private function stepRatio() as Float? {
         var am = ActivityMonitor.getInfo();
-        var steps = am.steps;
+        var steps = Fields.steps(am);
         var goal = am.stepGoal;
         if (steps == null || goal == null || goal <= 0) {
             return null;
@@ -359,7 +372,7 @@ class SunView extends WatchUi.WatchFace {
 
     // Second row: date, then weather if enabled.
     private function drawDateRow(dc as Graphics.Dc, now as Number) as Void {
-        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
+        var info = Gregorian.info(new Time.Moment(now), Time.FORMAT_MEDIUM);
         var date = (info.day_of_week as String).toUpper() + " " + (info.day as Number).format("%d");
         var w = Fields.weather();
         if (!Settings.showWeather() || w == null || w.temperature == null) {

@@ -134,6 +134,7 @@ source/Settings.mc      typed settings with defaults
 source/Fmt.mc, Icons.mc formatting and 10 px icons drawn with primitives
 device/mono8/           8-colour palette and stripes (Forerunner 55)
 device/color64/         64-colour sky colours (every other watch)
+demo/                   scripted day for the store video (./build.sh demo only)
 test/                   unit tests, run with ./build.sh test
 tools/                  font, icon and test fixture generators
 ```

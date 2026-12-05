@@ -94,6 +94,13 @@ with resting heart rate and the moon) and `explorer-fenix7.png` (a fēnix 7 with
 **Hero image:** `docs/screenshots/explorer-hero.png` (1440×720). **Cover image:**
 `docs/screenshots/explorer-cover.png` (500×500).
 
+**Video:** a 15-second preview (1920×1080, silent) made from `./build.sh demo`. That build
+runs the face as a watch app with a scripted day: the clock, steps, rain and snow, weather,
+location and fields come from `demo/Demo.mc`, and a timer draws a new frame every second. The
+frames are screenshots from the simulator. The store takes a video link, so upload the file to
+YouTube first. The `(:demo)` code is left out of every other build (`excludeAnnotations` in
+`monkey.jungle`).
+
 **Icons for the store on the watch** (128×128): `docs/screenshots/explorer-icon-64.png` for
 "Device 64 Color" (only Garmin's 64 palette colours) and `explorer-icon-24bit.png` for "Device 24
 bit Color".

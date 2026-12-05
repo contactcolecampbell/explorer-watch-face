@@ -1,0 +1,101 @@
+# Connect IQ Store: beta and release
+
+Explorer has two store apps built from the same code:
+
+| | App ID | Build | Who sees it |
+|---|---|---|---|
+| Beta | `68117ef3e098420ba0bf8df2694d1f53` (in `build.sh`) | `./build.sh beta` → `bin/explorer-beta.iq` | Only the uploader's Garmin account |
+| Release | `0ec14f27df544d579bd3e507013d27b0` (in `manifest.xml`) | `./build.sh package` → `bin/explorer.iq` | Everyone, after Garmin's review |
+
+Never change either ID after its first upload: the store would treat it as a new app, and
+people would lose their settings. Every upload must be signed with the same developer key, so
+keep a backup of it somewhere safe (a password manager, or an encrypted drive).
+
+## Beta
+
+The beta is the way to test phone settings, which don't work on side-loaded faces.
+
+1. `./build.sh beta`
+2. Sign in at <https://apps.garmin.com/developer/> and choose **Upload an App**.
+3. Pick `bin/explorer-beta.iq`, tick **Beta App**, and fill in the listing below.
+4. On the phone: Connect IQ app (or Garmin Connect → Connect IQ Store) → **My Apps** or the beta
+   link from the developer dashboard → install Explorer on the watch.
+5. Change settings in Garmin Connect or the Connect IQ app; the face picks them up after the
+   next sync.
+6. To update the beta, upload a new `bin/explorer-beta.iq` to the same app. Bump the version
+   number in the upload form each time.
+
+A side-loaded copy (`./build.sh install`) uses the release ID, so it is a separate app from the
+beta on the watch. Remove one of them from the watch face list to avoid confusion.
+
+## Release
+
+1. `./build.sh all` (every watch compiles) and `./build.sh test` (unit tests pass).
+2. `./build.sh package`
+3. Upload `bin/explorer.iq` as a new app, **without** ticking Beta App, with the listing below.
+4. Garmin reviews it, usually within 72 hours. Until then you can install it yourself for
+   testing. If it's rejected, the email says why; fix it and upload again.
+5. Later updates: upload a new `bin/explorer.iq` to the same app with a higher version.
+
+## Listing
+
+**Title:** Explorer - The Watch Face That Keeps You Going
+
+**Category:** Watch face
+
+**Short description:** A 24-hour sky ring with sun phases, rain and snow forecast, and a clock
+that fills with your steps.
+
+**Description:**
+
+> Explorer shows your day at a glance. A thin 24-hour ring around the edge shows night,
+> twilight, golden hour and day where you are, with a sun marker by day and the moon in its
+> current phase at night. Coming rain is marked hour by hour in cyan, and snow in white.
+>
+> The time is big and bold for easy reading at night, and its digits fill up as you walk
+> towards your step goal. Each time you reach it they refill in a new colour, with 1x, 2x...
+> beside the time.
+>
+> One line under the time counts down to the next change of light: "Sunrise in 1h20m",
+> "4h40m of light", "Dark in 34m".
+>
+> Also on the face: sunrise and sunset (or civil dawn and dusk), the date and weather, seconds
+> after a wrist raise, and four data fields. Choose from heart rate, Body Battery, battery days,
+> steps, stress, calories, distance, active minutes, notifications, recovery time, temperature,
+> chance of rain, day length change, sunrise, sunset, floors, altitude, Pulse Ox and pressure.
+>
+> Settings in the Connect IQ app or Garmin Express:
+> - which sun phases colour the ring, and which countdown messages appear
+> - time font and colours, ring width, hour marks, moon, rain and snow marks
+> - the four data fields
+> - a fixed location instead of following the watch
+>
+> Explorer follows you when you travel: it uses the newest location your watch knows, from your
+> last activity or from the weather your phone sends. It never turns on GPS. It runs no
+> background tasks and draws the face once a minute, so it's light on the battery.
+>
+> Weather and the rain forecast need the watch connected to Garmin Connect on your phone.
+> Fields your watch has no sensor for show "--".
+>
+> Free and open source (MIT): https://github.com/contactcolecampbell/explorer-watch-face
+> Sun maths based on suncalc, (c) 2014 Vladimir Agafonkin, BSD-2-Clause. Clock fonts under the
+> SIL Open Font License: Oswald, League Gothic, Barlow Condensed and Fira Sans Condensed.
+
+**What's new (1.0.0):** First release.
+
+**Screenshots:** `docs/screenshots/explorer-face.png` (the face alone) and
+`docs/screenshots/explorer-watch.png` (on the watch). Take more in the simulator for other
+watches if you like (`DEVICE=fenix7 ./build.sh sim`).
+
+## Permissions and privacy
+
+The store shows the permissions from `manifest.xml`:
+
+- **Positioning:** reads the last known location to work out sun times. The face never starts
+  GPS.
+- **Sensor history:** reads Body Battery, stress, altitude, Pulse Ox and pressure history for the
+  data fields.
+
+Explorer has no internet or phone communication permission. Nothing leaves the watch. It keeps
+two small items in the watch's app storage: the last location it used, and the battery drain
+rate it learns for the battery-days estimate.

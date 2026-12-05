@@ -1,0 +1,109 @@
+<strings>
+    <string id="AppName">Explorer</string>
+
+    <!-- Settings groups -->
+    <string id="GroupTimeTitle">Time</string>
+    <string id="GroupTimeDesc">Font and colours of the clock, the step goal fill and seconds.</string>
+    <string id="GroupFieldsTitle">Data fields</string>
+    <string id="GroupFieldsDesc">Fields 1 to 3 share the upper row and field 4 has the bottom row. Rows close up around empty fields. A field shows -- when the watch has no data for it.</string>
+    <string id="GroupSunTitle">Sun and weather</string>
+    <string id="GroupSunDesc">The row of sun times under the date, and the weather next to the date.</string>
+    <string id="GroupMessagesTitle">Countdown messages</string>
+    <string id="GroupMessagesDesc">The line under the time counts down to the next change of light. Untick a message to leave the line empty for that part of the day.</string>
+    <string id="GroupRingTitle">Sky ring</string>
+    <string id="GroupRingDesc">The 24-hour ring around the edge: midnight at the bottom, noon at the top, with a sun or moon marker at the current time. Rain and snow marks show the coming hours with a 50 % chance or more.</string>
+    <string id="GroupPhasesTitle">Sun phases on the ring</string>
+    <string id="GroupPhasesDesc">Untick a twilight to colour it like the darker phase before it. Untick golden hour to colour it like day. With all of them unticked the ring simply shows day and night.</string>
+    <string id="GroupLocationTitle">Fixed location</string>
+    <string id="GroupLocationDesc">Sun times for a place you choose, in decimal degrees. North and east are positive.</string>
+
+    <!-- Time -->
+    <string id="TimeFontTitle">Time font</string>
+    <string id="FontOswald">Oswald SemiBold</string>
+    <string id="FontLeague">League Gothic</string>
+    <string id="FontBarlow">Barlow Condensed</string>
+    <string id="FontFira">Fira Sans Condensed</string>
+    <string id="FontSystem">System</string>
+    <string id="TimeColorTitle">Time colour</string>
+    <string id="AccentColorTitle">Accent colour</string>
+    <string id="CWhite">White</string>
+    <string id="CYellow">Yellow</string>
+    <string id="CCyan">Cyan</string>
+    <string id="CGreen">Green</string>
+    <string id="CRed">Red</string>
+    <string id="CMagenta">Magenta</string>
+    <string id="StepStyleTitle">Step goal</string>
+    <string id="StepsClock">Fill the digits (1x, 2x after each goal)</string>
+    <string id="StepsOff">Off</string>
+    <string id="ShowSecondsTitle">Seconds after a wrist raise</string>
+
+    <!-- Data fields -->
+    <string id="Field1Title">Field 1 (upper row, left)</string>
+    <string id="Field2Title">Field 2 (upper row, middle)</string>
+    <string id="Field3Title">Field 3 (upper row, right)</string>
+    <string id="Field4Title">Field 4 (bottom row)</string>
+    <string id="FNone">None</string>
+    <string id="FHeartRate">Heart rate</string>
+    <string id="FSteps">Steps</string>
+    <string id="FBatteryDays">Battery (days)</string>
+    <string id="FNotifications">Notifications</string>
+    <string id="FCalories">Calories</string>
+    <string id="FDistance">Distance</string>
+    <string id="FActiveMinutes">Active minutes (week)</string>
+    <string id="FBodyBattery">Body Battery</string>
+    <string id="FStress">Stress</string>
+    <string id="FBatteryPercent">Battery (%)</string>
+    <string id="FRecovery">Recovery time</string>
+    <string id="FTemperature">Temperature</string>
+    <string id="FRainChance">Chance of rain</string>
+    <string id="FDayLengthChange">Day length change</string>
+    <string id="FSunrise">Sunrise</string>
+    <string id="FSunset">Sunset</string>
+    <string id="FFloors">Floors climbed</string>
+    <string id="FAltitude">Altitude</string>
+    <string id="FPulseOx">Pulse Ox</string>
+    <string id="FPressure">Pressure (hPa)</string>
+
+    <!-- Sun and weather -->
+    <string id="SunTimesTitle">Sun times row</string>
+    <string id="SunTimesRiseSet">Sunrise and sunset</string>
+    <string id="SunTimesCivil">Civil dawn and dusk</string>
+    <string id="ShowWeatherTitle">Weather next to the date</string>
+
+    <!-- Countdown messages -->
+    <string id="MsgSunriseTitle">"Sunrise in ..." (night and dawn)</string>
+    <string id="MsgDaylightTitle">"... of light" (day)</string>
+    <string id="MsgDarkTitle">"Dark in ..." (dusk)</string>
+    <string id="CountdownTitle">Daylight counts down to</string>
+    <string id="CountSunset">Sunset</string>
+    <string id="CountCivil">Civil dusk</string>
+
+    <!-- Sky ring -->
+    <string id="ShowRingTitle">Show the sky ring</string>
+    <string id="RingWidthTitle">Ring width</string>
+    <string id="W4">Thin</string>
+    <string id="W6">Medium</string>
+    <string id="W8">Wide</string>
+    <string id="HourTicksTitle">Hour marks</string>
+    <string id="TicksNone">None</string>
+    <string id="TicksCardinal">0, 6, 12 and 18</string>
+    <string id="TicksAll">Every hour</string>
+    <string id="MoonMarkerTitle">Moon phase at night</string>
+    <string id="NightDimTitle">Dim the ring at night</string>
+    <string id="RainMarksTitle">Rain (cyan) and snow (white) forecast inside the ring</string>
+
+    <!-- Sun phases on the ring -->
+    <string id="RingGoldenTitle">Golden hour</string>
+    <string id="RingCivilTitle">Civil twilight</string>
+    <string id="RingNauticalTitle">Nautical twilight</string>
+    <string id="RingAstroTitle">Astronomical twilight</string>
+
+    <!-- Location -->
+    <string id="ManualTitle">Use a fixed location (off: follow the watch)</string>
+    <string id="LatTitle">Latitude</string>
+    <string id="LatPrompt">Latitude in degrees, -90 to 90 (north is positive)</string>
+    <string id="LatError">Enter a latitude from -90 to 90.</string>
+    <string id="LonTitle">Longitude</string>
+    <string id="LonPrompt">Longitude in degrees, -180 to 180 (east is positive)</string>
+    <string id="LonError">Enter a longitude from -180 to 180.</string>
+</strings>

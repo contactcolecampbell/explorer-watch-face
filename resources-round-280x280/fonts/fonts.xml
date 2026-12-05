@@ -1,0 +1,9 @@
+<fonts>
+    <!-- 1-bit digit fonts made by tools/mkfont.py from fonts-src/ (OFL). -->
+    <font id="TimeBarlow" filename="time_barlow.fnt" antialias="false"/>
+    <font id="TimeFira" filename="time_fira.fnt" antialias="false"/>
+    <font id="TimeLeague" filename="time_league.fnt" antialias="false"/>
+    <font id="TimeOswald" filename="time_oswald.fnt" antialias="false"/>
+    <!-- Small Oswald Bold (printable ASCII) for the light countdown, matching the clock. -->
+    <font id="SmallOswald" filename="small_oswald.fnt" antialias="false"/>
+</fonts>

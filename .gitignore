@@ -1,0 +1,11 @@
+# build output
+bin/
+gen/
+*.prg
+*.iq
+
+# signing keys and secrets
+*.der
+*.pem
+developer_key*
+.env

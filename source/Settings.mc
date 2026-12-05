@@ -1,0 +1,127 @@
+import Toybox.Application;
+import Toybox.Lang;
+
+// Typed, cached access to the user's settings (Connect IQ phone app / Garmin Express).
+// Defaults here must match resources/settings/properties.xml.
+module Settings {
+    enum { FONT_BARLOW = 0, FONT_FIRA = 1, FONT_SYSTEM = 2, FONT_LEAGUE = 3, FONT_OSWALD = 4 }
+    enum { STEPS_CLOCK = 0, STEPS_OFF = 2 }   // 1 was the old goal bar
+
+    var _loaded as Boolean = false;
+    var _ringWidth as Number = 6;
+    var _showRing as Boolean = true;
+    var _ringPhases as Number = Sky.SHOW_ALL_BANDS;
+    var _messages as Number = Sky.SHOW_ALL_MESSAGES;
+    var _hourTicks as Number = 0;
+    var _moonMarker as Boolean = true;
+    var _nightDim as Boolean = true;
+    var _timeColor as Number = 0xFFFFFF;
+    var _accentColor as Number = 0xFFFF00;
+    var _timeFont as Number = FONT_OSWALD;
+    var _sunTimesCivil as Boolean = true;
+    var _countdownToCivil as Boolean = false;
+    var _showWeather as Boolean = true;
+    var _fields as Array<Number> = [1, 8, 3, 2] as Array<Number>;
+    var _stepStyle as Number = STEPS_CLOCK;
+    var _rainMarks as Boolean = true;
+    var _showSeconds as Boolean = true;
+    var _manual as Array<Numeric>? = null;
+
+    function reload() as Void {
+        _loaded = true;
+        _ringWidth = num("RingWidth", 6);
+        if (_ringWidth < 2 || _ringWidth > 10) {
+            _ringWidth = 6;
+        }
+        _showRing = bool("ShowRing", true);
+        _ringPhases = flags([["RingAstro", 1 << Sky.ASTRO], ["RingNautical", 1 << Sky.NAUTICAL],
+                             ["RingCivil", 1 << Sky.CIVIL], ["RingGolden", 1 << Sky.GOLDEN]] as Array<Array>);
+        _messages = flags([["MsgSunrise", Sky.MSG_SUNRISE], ["MsgDaylight", Sky.MSG_DAYLIGHT],
+                           ["MsgDark", Sky.MSG_DARK]] as Array<Array>);
+        _hourTicks = num("HourTicks", 0);
+        _moonMarker = bool("MoonMarker", true);
+        _nightDim = bool("NightDim", true);
+        _timeColor = num("TimeColor", 0xFFFFFF);
+        _accentColor = num("AccentColor", 0xFFFF00);
+        _timeFont = num("TimeFont", FONT_OSWALD);
+        _sunTimesCivil = num("SunTimes", 1) == 1;
+        _countdownToCivil = num("CountdownTarget", 0) == 1;
+        _showWeather = bool("ShowWeather", true);
+        _stepStyle = num("StepStyle", STEPS_CLOCK);
+        _rainMarks = bool("RainMarks", true);
+        _showSeconds = bool("ShowSeconds", true);
+        _fields = [num("Field1", 1), num("Field2", 8), num("Field3", 3), num("Field4", 2)] as Array<Number>;
+        _manual = null;
+        if (bool("UseManualLocation", false)) {
+            _manual = [dbl("ManualLat", 0.0d), dbl("ManualLon", 0.0d)] as Array<Numeric>;
+        }
+    }
+
+    // A checkbox list as a bit mask: pairs of [property, bit]; unset properties count as checked.
+    function flags(pairs as Array<Array>) as Number {
+        var m = 0;
+        for (var i = 0; i < pairs.size(); i++) {
+            if (bool(pairs[i][0] as String, true)) {
+                m |= pairs[i][1] as Number;
+            }
+        }
+        return m;
+    }
+
+    function ensure() as Void {
+        if (!_loaded) {
+            reload();
+        }
+    }
+
+    function get(key as String) as PropertyValueType? {
+        try {
+            return Application.Properties.getValue(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function num(key as String, def as Number) as Number {
+        var v = get(key);
+        if (v instanceof Number) {
+            return v;
+        }
+        if (v instanceof Float || v instanceof Double || v instanceof Long) {
+            return v.toNumber();
+        }
+        return def;
+    }
+
+    function dbl(key as String, def as Double) as Double {
+        var v = get(key);
+        if (v instanceof Number || v instanceof Float || v instanceof Double || v instanceof Long) {
+            return v.toDouble();
+        }
+        return def;
+    }
+
+    function bool(key as String, def as Boolean) as Boolean {
+        var v = get(key);
+        return v instanceof Boolean ? v : def;
+    }
+
+    function ringWidth() as Number { ensure(); return _ringWidth; }
+    function showRing() as Boolean { ensure(); return _showRing; }
+    function ringPhases() as Number { ensure(); return _ringPhases; }
+    function countdownMessages() as Number { ensure(); return _messages; }
+    function hourTicks() as Number { ensure(); return _hourTicks; }
+    function moonMarker() as Boolean { ensure(); return _moonMarker; }
+    function nightDim() as Boolean { ensure(); return _nightDim; }
+    function timeColor() as Number { ensure(); return _timeColor; }
+    function accentColor() as Number { ensure(); return _accentColor; }
+    function timeFont() as Number { ensure(); return _timeFont; }
+    function sunTimesCivil() as Boolean { ensure(); return _sunTimesCivil; }
+    function countdownToCivil() as Boolean { ensure(); return _countdownToCivil; }
+    function showWeather() as Boolean { ensure(); return _showWeather; }
+    function stepStyle() as Number { ensure(); return _stepStyle; }
+    function rainMarks() as Boolean { ensure(); return _rainMarks; }
+    function showSeconds() as Boolean { ensure(); return _showSeconds; }
+    function field(i as Number) as Number { ensure(); return _fields[i]; }
+    function manualLocation() as Array<Numeric>? { ensure(); return _manual; }
+}

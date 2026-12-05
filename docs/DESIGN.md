@@ -1,0 +1,150 @@
+# Explorer: design notes
+
+How the face works and why, for anyone changing the code. The layout was designed on the
+Forerunner 55 (208×208, 8 colours) and scales to the bigger round MIP screens.
+
+## Layout
+
+```
+             · · · ☀ · · ·           ring: 24 hours, noon at the top, sun or moon at the time
+          SAT 5     ☁ 21°            date and weather
+         ▲06:42      ▼17:58          sun times (sunrise/sunset or civil dawn/dusk)
+     1x      21:47      34           time; goals met on the left, seconds on the right
+          4h40m of light             smart countdown
+        ♥ 62   ⚡ 88   ▭ 7d           fields 1-3
+              👣 8.4k                 field 4
+```
+
+Row positions are in `SunView.mc`, in pixels of the 208 px design; `y()` and `px()` scale them
+by `screen width / 208`. System fonts already grow with the screen. The custom fonts come in one
+size per screen (see Resources).
+
+**Time.** White (or yellow) on black in a heavy 1-bit font. On a reflective MIP screen brightness
+depends on how many sub-pixels are lit: white is brightest, blue darkest, so blue is avoided for
+text. Strokes are at least 5 px, because thin 1-bit strokes vanish in dim light.
+
+## Sky ring
+
+- **Angles.** `Sky.deg(minute) = 270 − minute / 4`, in `drawArc` degrees (0° at 3 o'clock,
+  counter-clockwise positive). 06:00 is on the left, 12:00 at the top, 18:00 on the right.
+- **Bands** by sun altitude: night below −18°, astronomical twilight −18 to −12, nautical −12 to
+  −6, civil −6 to −0.833, golden hour −0.833 to +6, day above +6.
+- **8-colour screens** (Forerunner 55) fake mid tones with concentric 1 px stripes per band
+  (`device/mono8/Device.mc`): night black-black-blue, astronomical black-blue, nautical blue,
+  civil blue-magenta, golden red-yellow, day cyan. 2-D dithering with `drawPoint` is too slow.
+- **64-colour screens** colour each 10-minute piece by the sun's altitude, with dithered stops
+  from navy through violet and orange to sky blue (`device/color64/Device.mc`).
+- **Phase toggles.** `Sky.shownBand` merges a hidden twilight into the next darker shown band
+  and hidden golden hour into day, so with every phase off the ring is just day and night.
+  `Sky.shownAltitude` does the same for the smooth ring.
+- **Markers.** A yellow sun with a black outline by day. At night, the moon showing its phase
+  (mirrored in the southern hemisphere). The ring dims to every other stripe at night so the time
+  stands out.
+- **Rain and snow.** A 2 px dash just inside the ring for each forecast hour with at least 50 %
+  chance of precipitation (`Weather.getHourlyForecast`). The dashes stop 5 minutes short of each
+  hour's ends so hours can be counted. White means snow: a snow or ice condition code, or 0 °C or
+  colder. Hours 23 h or more ahead are dropped, since they would wrap onto the coming hours.
+  Hidden when the weather is more than 2 hours old.
+
+## Smart countdown
+
+| When | Shows |
+|---|---|
+| Before sunrise | `Sunrise in 1h20m` |
+| Day | `4h40m of light` (to sunset, or civil dusk if set) |
+| After sunset | `Dark in 34m` (to nautical dusk) |
+| Polar day or night | `No sunset today` / `No sunrise today` |
+
+`Sky.countdown` picks the message and `Sky.messageShown` applies the user's ticks. A message
+that is turned off leaves the line empty for its part of the day.
+
+## Step goal in the clock
+
+The time is drawn in its colour, then drawn again in the next colour, clipped to the bottom
+share of the digits (steps ÷ goal). After each goal the digits refill in the next colour: time
+colour, accent colour, then green, cyan, magenta, red, yellow and white, skipping repeats. The
+number of goals met (1x, 2x...) sits left of the time.
+
+## Location
+
+Watch faces can't start GPS. Every 5 minutes `LocationSource` takes the newest valid fix from:
+the last activity's GPS position, the weather observation location the phone sends, and the last
+location it saved. A fixed location in settings overrides them. Sun events are recomputed when
+the local day changes or the location moves more than about 5 km. Times use the watch's time
+zone, so travel and DST work.
+
+## Battery and memory
+
+- No background service, no temporal events, no `onPartialUpdate`: the face never wakes the
+  watch on its own.
+- The full frame is drawn once a minute into a cached `BufferedBitmap`. After a wrist raise the
+  system calls `onUpdate` every second for a few seconds; those calls copy the cached frame and
+  add the seconds.
+- On Connect IQ 4 and later the frame lives in the graphics pool, outside the face's memory
+  limit. On older watches it comes from the face's own memory, so it's only made when 16 kB
+  stays free afterwards. The Forerunner 55's 8-colour frame (22 kB) fits; the 64-colour frames
+  on older 240-280 px watches don't, and those draw straight to the screen each update.
+- Sun maths runs once per day. Weather, body battery, stress and the other history reads happen
+  at most every 5 minutes. Settings are cached until they change.
+- Battery days come from `System.Stats.batteryInDays` where the watch has it. Otherwise the face
+  learns the drain rate itself (`Fields.batteryEstimate`).
+
+Measured in the simulator (debug build, memory used of the face's limit): Forerunner 55 72 of
+94 kB; Forerunner 245 52 of 94 kB; fēnix 6 53 of 110 kB; fēnix 6X Pro 53 of 127 kB; fēnix 7,
+Forerunner 255S and Enduro 3 about 38 of 127 kB; vívoactive 4S 100 of 520 kB.
+
+## Settings
+
+Defined in `resources/settings/`, read through `Settings.mc`. Phone settings need the face to be
+installed from the Connect IQ Store (or its beta), not side-loaded.
+
+| Group | Settings |
+|---|---|
+| Time | font, time colour, accent colour, step goal fill, seconds after a wrist raise |
+| Data fields | fields 1-3 (upper row), field 4 (bottom row) |
+| Sun and weather | sun times row, weather next to the date |
+| Countdown messages | sunrise, daylight and dark messages (checkboxes), daylight end (sunset or civil dusk) |
+| Sky ring (switch) | width, hour marks, moon phase, dim at night, rain and snow marks |
+| Sun phases on the ring | golden hour, civil, nautical, astronomical twilight (checkboxes) |
+| Fixed location (switch) | latitude, longitude |
+
+Property ids and field ids are stored on users' watches: never reuse or renumber them.
+
+## Code layout
+
+```
+source/SunApp.mc        app entry; settings changes call SunView.invalidate()
+source/SunView.mc       layout, drawing order, frame cache, wrist-raise seconds
+source/SkyRing.mc       ring, ticks, rain marks, sun and moon markers
+source/Sky.mc           pure helpers: bands, phase toggles, angles, rain hours, countdown
+source/SkyModel.mc      today's sun events and ring segments, cached per day and place
+source/SolarCalc.mc     sun times, altitude and moon phase (port of suncalc)
+source/LocationSource.mc  newest known location
+source/Fields.mc        data fields, weather, battery estimate
+source/Settings.mc      typed settings with defaults
+source/Fmt.mc, Icons.mc formatting and 10 px icons drawn with primitives
+device/mono8/           8-colour palette and stripes (Forerunner 55)
+device/color64/         64-colour sky colours (every other watch)
+test/                   unit tests, run with ./build.sh test
+tools/                  font, icon and test fixture generators
+```
+
+`monkey.jungle` picks the device folder: `device/color64` by default, `device/mono8` for the
+Forerunner 55.
+
+## Resources
+
+`tools/mkresources.sh` regenerates every font and launcher icon:
+
+- `resources/fonts/`: the 208 px fonts. `resources-round-WxH/fonts/` hold the same fonts scaled
+  to 218, 240, 260 and 280 px screens; the resource compiler picks them by screen size.
+- Launcher icons are 40 px by default, 35 px on the Forerunner 55, vívoactive 4 and its
+  editions, and 30 px on the vívoactive 4S and its editions (sizes from each device's
+  `compiler.json`).
+
+## Tests
+
+`./build.sh test` runs the unit tests in the simulator: sun times against NOAA reference values
+(`tools/solar_ref.py`, including polar day and night, the equator and the southern hemisphere),
+moon phase, ring segments, phase toggles, countdown, location choice, battery estimate and rain
+hours.

@@ -1,0 +1,4 @@
+project.manifest = manifest.xml
+# Shared code plus one device folder with the colours: 64-colour screens, or the Forerunner 55's 8.
+base.sourcePath = source;test;device/color64
+fr55.sourcePath = source;test;device/mono8

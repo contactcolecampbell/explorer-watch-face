@@ -1,0 +1,224 @@
+<settings>
+    <group id="GroupTime" title="@Strings.GroupTimeTitle" description="@Strings.GroupTimeDesc">
+        <setting propertyKey="@Properties.TimeFont" title="@Strings.TimeFontTitle">
+            <settingConfig type="list">
+                <listEntry value="4">@Strings.FontOswald</listEntry>
+                <listEntry value="3">@Strings.FontLeague</listEntry>
+                <listEntry value="0">@Strings.FontBarlow</listEntry>
+                <listEntry value="1">@Strings.FontFira</listEntry>
+                <listEntry value="2">@Strings.FontSystem</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.TimeColor" title="@Strings.TimeColorTitle">
+            <settingConfig type="list">
+                <listEntry value="16777215">@Strings.CWhite</listEntry>
+                <listEntry value="16776960">@Strings.CYellow</listEntry>
+                <listEntry value="65535">@Strings.CCyan</listEntry>
+                <listEntry value="65280">@Strings.CGreen</listEntry>
+                <listEntry value="16711680">@Strings.CRed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.AccentColor" title="@Strings.AccentColorTitle">
+            <settingConfig type="list">
+                <listEntry value="16776960">@Strings.CYellow</listEntry>
+                <listEntry value="65535">@Strings.CCyan</listEntry>
+                <listEntry value="65280">@Strings.CGreen</listEntry>
+                <listEntry value="16711680">@Strings.CRed</listEntry>
+                <listEntry value="16711935">@Strings.CMagenta</listEntry>
+                <listEntry value="16777215">@Strings.CWhite</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.StepStyle" title="@Strings.StepStyleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.StepsClock</listEntry>
+                <listEntry value="2">@Strings.StepsOff</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.ShowSeconds" title="@Strings.ShowSecondsTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+    </group>
+    <group id="GroupFields" title="@Strings.GroupFieldsTitle" description="@Strings.GroupFieldsDesc">
+        <setting propertyKey="@Properties.Field1" title="@Strings.Field1Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FNone</listEntry>
+                <listEntry value="1">@Strings.FHeartRate</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="8">@Strings.FBodyBattery</listEntry>
+                <listEntry value="9">@Strings.FStress</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="11">@Strings.FRecovery</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="17">@Strings.FFloors</listEntry>
+                <listEntry value="18">@Strings.FAltitude</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="20">@Strings.FPressure</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Field2" title="@Strings.Field2Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FNone</listEntry>
+                <listEntry value="1">@Strings.FHeartRate</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="8">@Strings.FBodyBattery</listEntry>
+                <listEntry value="9">@Strings.FStress</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="11">@Strings.FRecovery</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="17">@Strings.FFloors</listEntry>
+                <listEntry value="18">@Strings.FAltitude</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="20">@Strings.FPressure</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Field3" title="@Strings.Field3Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FNone</listEntry>
+                <listEntry value="1">@Strings.FHeartRate</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="8">@Strings.FBodyBattery</listEntry>
+                <listEntry value="9">@Strings.FStress</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="11">@Strings.FRecovery</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="17">@Strings.FFloors</listEntry>
+                <listEntry value="18">@Strings.FAltitude</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="20">@Strings.FPressure</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Field4" title="@Strings.Field4Title">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FNone</listEntry>
+                <listEntry value="1">@Strings.FHeartRate</listEntry>
+                <listEntry value="2">@Strings.FSteps</listEntry>
+                <listEntry value="3">@Strings.FBatteryDays</listEntry>
+                <listEntry value="4">@Strings.FNotifications</listEntry>
+                <listEntry value="5">@Strings.FCalories</listEntry>
+                <listEntry value="6">@Strings.FDistance</listEntry>
+                <listEntry value="7">@Strings.FActiveMinutes</listEntry>
+                <listEntry value="8">@Strings.FBodyBattery</listEntry>
+                <listEntry value="9">@Strings.FStress</listEntry>
+                <listEntry value="10">@Strings.FBatteryPercent</listEntry>
+                <listEntry value="11">@Strings.FRecovery</listEntry>
+                <listEntry value="12">@Strings.FTemperature</listEntry>
+                <listEntry value="13">@Strings.FRainChance</listEntry>
+                <listEntry value="14">@Strings.FDayLengthChange</listEntry>
+                <listEntry value="15">@Strings.FSunrise</listEntry>
+                <listEntry value="16">@Strings.FSunset</listEntry>
+                <listEntry value="17">@Strings.FFloors</listEntry>
+                <listEntry value="18">@Strings.FAltitude</listEntry>
+                <listEntry value="19">@Strings.FPulseOx</listEntry>
+                <listEntry value="20">@Strings.FPressure</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="GroupSun" title="@Strings.GroupSunTitle" description="@Strings.GroupSunDesc">
+        <setting propertyKey="@Properties.SunTimes" title="@Strings.SunTimesTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SunTimesRiseSet</listEntry>
+                <listEntry value="1">@Strings.SunTimesCivil</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.ShowWeather" title="@Strings.ShowWeatherTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+    </group>
+    <group id="GroupMessages" title="@Strings.GroupMessagesTitle" description="@Strings.GroupMessagesDesc">
+        <setting propertyKey="@Properties.MsgSunrise" title="@Strings.MsgSunriseTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.MsgDaylight" title="@Strings.MsgDaylightTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.MsgDark" title="@Strings.MsgDarkTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.CountdownTarget" title="@Strings.CountdownTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.CountSunset</listEntry>
+                <listEntry value="1">@Strings.CountCivil</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <setting propertyKey="@Properties.ShowRing" title="@Strings.ShowRingTitle">
+        <settingConfig type="boolean"/>
+    </setting>
+    <group id="GroupRing" title="@Strings.GroupRingTitle" description="@Strings.GroupRingDesc" enableIfTrue="@Properties.ShowRing">
+        <setting propertyKey="@Properties.RingWidth" title="@Strings.RingWidthTitle">
+            <settingConfig type="list">
+                <listEntry value="4">@Strings.W4</listEntry>
+                <listEntry value="6">@Strings.W6</listEntry>
+                <listEntry value="8">@Strings.W8</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.HourTicks" title="@Strings.HourTicksTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.TicksNone</listEntry>
+                <listEntry value="1">@Strings.TicksCardinal</listEntry>
+                <listEntry value="2">@Strings.TicksAll</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.MoonMarker" title="@Strings.MoonMarkerTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.NightDim" title="@Strings.NightDimTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.RainMarks" title="@Strings.RainMarksTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+    </group>
+    <group id="GroupPhases" title="@Strings.GroupPhasesTitle" description="@Strings.GroupPhasesDesc" enableIfTrue="@Properties.ShowRing">
+        <setting propertyKey="@Properties.RingGolden" title="@Strings.RingGoldenTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.RingCivil" title="@Strings.RingCivilTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.RingNautical" title="@Strings.RingNauticalTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.RingAstro" title="@Strings.RingAstroTitle">
+            <settingConfig type="boolean"/>
+        </setting>
+    </group>
+    <setting propertyKey="@Properties.UseManualLocation" title="@Strings.ManualTitle">
+        <settingConfig type="boolean"/>
+    </setting>
+    <group id="GroupLocation" title="@Strings.GroupLocationTitle" description="@Strings.GroupLocationDesc" enableIfTrue="@Properties.UseManualLocation">
+        <setting propertyKey="@Properties.ManualLat" title="@Strings.LatTitle" prompt="@Strings.LatPrompt">
+            <settingConfig type="numeric" min="-90" max="90" errorMessage="@Strings.LatError"/>
+        </setting>
+        <setting propertyKey="@Properties.ManualLon" title="@Strings.LonTitle" prompt="@Strings.LonPrompt">
+            <settingConfig type="numeric" min="-180" max="180" errorMessage="@Strings.LonError"/>
+        </setting>
+    </group>
+</settings>

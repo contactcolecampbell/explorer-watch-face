@@ -56,8 +56,10 @@ that fills with your steps.
 > towards your step goal. Each time you reach it they refill in a new colour, with 1x, 2x...
 > beside the time.
 >
-> One line under the time counts down to the next change of light: "Sunrise in 1h20m",
-> "4h40m of light", "Dark in 34m".
+> One line under the time counts down to the next change of light: "4h40m until sunset",
+> "9h20m until sunrise". Day and night can change at sunrise and sunset or at civil, nautical
+> or astronomical twilight, and four phases adds the twilight in between: "Twilight for 34m",
+> "Dusk for 19m".
 >
 > Also on the face: sunrise and sunset (or civil dawn and dusk), the date and weather, seconds
 > after a wrist raise, and up to six data fields in two rows. Choose from heart rate, resting
@@ -67,7 +69,7 @@ that fills with your steps.
 > length change and moon. Each row centres on the fields it holds.
 >
 > Settings in the Connect IQ app or Garmin Express:
-> - which sun phases colour the ring, and which countdown messages appear
+> - which sun phases colour the ring, and where the countdown's day and night change
 > - time format (24-hour with a leading zero by default, or 12-hour), font and colours
 > - ring width, hour marks, moon, rain and snow marks
 > - up to six data fields, three per row (set any to None)

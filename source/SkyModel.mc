@@ -11,7 +11,7 @@ class SkyModel {
     var segBands as Array<Number> = [] as Array<Number>;
     var lat as Double = 0.0d;
     var lon as Double = 0.0d;
-    var nextSunrise as Number? = null;      // tomorrow's sunrise
+    var days as Array? = null;              // getTimes() for yesterday, today and tomorrow
     var dayLengthDelta as Number? = null;   // today's day length minus yesterday's, seconds
     var noonBand as Number = Sky.NIGHT;
     var altSamples as Array<Float>? = null;   // sun altitude at the middle of each 10-min piece
@@ -39,6 +39,7 @@ class SkyModel {
         if (loc == null) {
             var had = events != null;
             events = null;
+            days = null;
             segStarts = [] as Array<Number>;
             segBands = [] as Array<Number>;
             _dayStart = -1;
@@ -63,8 +64,8 @@ class SkyModel {
         }
         noonBand = Sky.bandForAltitude(SolarCalc.altitude(noon, lat, lon));
         var seg = Sky.buildSegments(mins, noonBand);
-        nextSunrise = SolarCalc.getTimes(noon + 86400, lat, lon)[SolarCalc.SUNRISE];
         var y = SolarCalc.getTimes(noon - 86400, lat, lon);
+        days = [y, ev, SolarCalc.getTimes(noon + 86400, lat, lon)];
         var r0 = ev[SolarCalc.SUNRISE];
         var s0 = ev[SolarCalc.SUNSET];
         var r1 = y[SolarCalc.SUNRISE];

@@ -8,8 +8,8 @@
     <string id="GroupFieldsDesc">Two rows of up to three fields under the time. Each row centres whatever it holds: set a field to None to leave it out, and the others move together. If the upper row is empty, the bottom row moves up. A row that gets too wide for the screen tightens up; if it still doesn't fit, its last fields are left out. The bottom row is the narrower one: on smaller watches it fits about two short fields. A field shows -- when the watch has no data for it.</string>
     <string id="GroupSunTitle">Sun and weather</string>
     <string id="GroupSunDesc">The row of sun times under the date, and the weather next to the date.</string>
-    <string id="GroupMessagesTitle">Countdown messages</string>
-    <string id="GroupMessagesDesc">The line under the time counts down to the next change of light. Untick a message to leave the line empty for that part of the day.</string>
+    <string id="GroupMessagesTitle">Countdown</string>
+    <string id="GroupMessagesDesc">The line under the time counts down to the next change of light. Two phases: until dusk by day, until dawn at night. Four phases adds the twilight between them: until dawn, twilight, until dusk, dusk. The night setting is used only with four phases, and only if it is darker than the day setting.</string>
     <string id="GroupRingTitle">Sky ring</string>
     <string id="GroupRingDesc">The 24-hour ring around the edge: midnight at the bottom, noon at the top, with a sun or moon marker at the current time. Rain and snow marks show the coming hours with a 50 % chance or more.</string>
     <string id="GroupPhasesTitle">Sun phases on the ring</string>
@@ -84,13 +84,17 @@
     <string id="SunTimesCivil">Civil dawn and dusk</string>
     <string id="ShowWeatherTitle">Weather next to the date</string>
 
-    <!-- Countdown messages -->
-    <string id="MsgSunriseTitle">"Sunrise in ..." (night and dawn)</string>
-    <string id="MsgDaylightTitle">"... of light" (day)</string>
-    <string id="MsgDarkTitle">"Dark in ..." (dusk)</string>
-    <string id="CountdownTitle">Daylight counts down to</string>
-    <string id="CountSunset">Sunset</string>
-    <string id="CountCivil">Civil dusk</string>
+    <!-- Countdown -->
+    <string id="CountdownModeTitle">Countdown</string>
+    <string id="CountOff">Off</string>
+    <string id="CountTwo">Two phases: day and night</string>
+    <string id="CountFour">Four phases: with twilight</string>
+    <string id="CountdownTitle">Day starts and ends at</string>
+    <string id="NightBoundaryTitle">Night starts and ends at (four phases)</string>
+    <string id="CountSunset">Sunrise and sunset</string>
+    <string id="CountCivil">Civil twilight</string>
+    <string id="CountNautical">Nautical twilight</string>
+    <string id="CountAstro">Astronomical twilight</string>
 
     <!-- Sky ring -->
     <string id="ShowRingTitle">Show the sky ring</string>

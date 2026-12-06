@@ -17,6 +17,16 @@ module SkyTestUtil {
         return out;
     }
 
+    // A fixture day moved by dt seconds, with the events at `drop` removed (null).
+    function shiftedDay(ev as Array, dt as Number, drop as Array<Number>) as Array<Number or Null> {
+        var out = new Array<Number or Null>[ev.size()];
+        for (var i = 0; i < ev.size(); i++) {
+            var e = ev[i];
+            out[i] = (e == null || drop.indexOf(i) >= 0) ? null : (e as Number) + dt;
+        }
+        return out;
+    }
+
     function sameNumbers(a as Array<Number>, b as Array<Number>) as Boolean {
         if (a.size() != b.size()) {
             return false;
@@ -92,27 +102,80 @@ function locationPicksNewest(logger as Test.Logger) as Boolean {
 (:test)
 function skyCountdown(logger as Test.Logger) as Boolean {
     var cases = SolarFixtures.cases();
-    var ev = cases[1][5] as Array<Number or Null>;   // Denver winter
+    var ev = SkyTestUtil.shiftedDay(cases[1][5] as Array, 0, [] as Array<Number>);   // Denver winter
+    var days = [SkyTestUtil.shiftedDay(ev, -86400, [] as Array<Number>), ev, SkyTestUtil.shiftedDay(ev, 86400, [] as Array<Number>)];
+    var tmr = days[2] as Array<Number>;
     var rise = ev[SolarCalc.SUNRISE] as Number;
     var set = ev[SolarCalc.SUNSET] as Number;
-    var naut = ev[SolarCalc.NAUT_DUSK] as Number;
-    var astro = ev[SolarCalc.ASTRO_DUSK] as Number;
-    var tomorrow = rise + 86400;
-    var a = Sky.countdown(rise - 3600, ev, tomorrow, Sky.DAY, false);
-    var b = Sky.countdown(set - 100, ev, tomorrow, Sky.DAY, false);
-    var c = Sky.countdown(set + 60, ev, tomorrow, Sky.DAY, false);
-    var d = Sky.countdown(astro + 60, ev, tomorrow, Sky.DAY, false);
-    var e = Sky.countdown(set + 60, ev, tomorrow, Sky.DAY, true);   // civil dusk target
-    var polarDay = Sky.countdown(0, cases[3][5] as Array<Number or Null>, null, Sky.DAY, false);
-    var polarNight = Sky.countdown(0, cases[4][5] as Array<Number or Null>, null, Sky.CIVIL, false);
-    var ok = a[0] == Sky.CD_SUNRISE_IN && a[1] == 3600
-        && b[0] == Sky.CD_DAYLIGHT && b[1] == 100
-        && c[0] == Sky.CD_DARK_IN && c[1] == naut - set - 60
-        && d[0] == Sky.CD_SUNRISE_IN && d[1] == tomorrow - astro - 60
-        && e[0] == Sky.CD_DAYLIGHT
+    var cDawn = ev[SolarCalc.CIVIL_DAWN] as Number;
+    var cDusk = ev[SolarCalc.CIVIL_DUSK] as Number;
+    var nDawn = ev[SolarCalc.NAUT_DAWN] as Number;
+    var nDusk = ev[SolarCalc.NAUT_DUSK] as Number;
+    var yAstroDusk = (days[0] as Array<Number>)[SolarCalc.ASTRO_DUSK];
+    var SUN = Sky.LEVEL_SUN;
+    var CIV = Sky.LEVEL_CIVIL;
+    var NAU = Sky.LEVEL_NAUTICAL;
+    var AST = Sky.LEVEL_ASTRO;
+    var got = [
+        // Two phases at sunrise and sunset.
+        Sky.countdown(rise - 3600, days, Sky.DAY, SUN, -1),
+        Sky.countdown(set - 100, days, Sky.DAY, SUN, -1),
+        Sky.countdown(set + 60, days, Sky.DAY, SUN, -1),
+        // Two phases at civil twilight.
+        Sky.countdown(cDawn - 60, days, Sky.DAY, CIV, -1),
+        Sky.countdown(set + 60, days, Sky.DAY, CIV, -1),
+        // Four phases: day at sunrise and sunset, night at nautical twilight.
+        Sky.countdown(nDawn - 60, days, Sky.DAY, SUN, NAU),
+        Sky.countdown(nDawn + 60, days, Sky.DAY, SUN, NAU),
+        Sky.countdown(rise + 60, days, Sky.DAY, SUN, NAU),
+        Sky.countdown(set + 60, days, Sky.DAY, SUN, NAU),
+        Sky.countdown(nDusk + 60, days, Sky.DAY, SUN, NAU),
+        // Four phases with a night no darker than the day counts like two.
+        Sky.countdown(set + 60, days, Sky.DAY, NAU, CIV),
+        // Yesterday's dusk still running (after midnight in a northern summer).
+        Sky.countdown(yAstroDusk - 60, days, Sky.DAY, SUN, AST)
+    ];
+    var want = [
+        [Sky.CD_UNTIL_SUNRISE, 3600], [Sky.CD_UNTIL_SUNSET, 100], [Sky.CD_UNTIL_SUNRISE, tmr[SolarCalc.SUNRISE] - set - 60],
+        [Sky.CD_UNTIL_DAWN, 60], [Sky.CD_UNTIL_DUSK, cDusk - set - 60],
+        [Sky.CD_UNTIL_DAWN, 60], [Sky.CD_TWILIGHT, rise - nDawn - 60], [Sky.CD_UNTIL_SUNSET, set - rise - 60],
+        [Sky.CD_DUSK, nDusk - set - 60], [Sky.CD_UNTIL_DAWN, tmr[SolarCalc.NAUT_DAWN] - nDusk - 60],
+        [Sky.CD_UNTIL_DUSK, nDusk - set - 60],
+        [Sky.CD_DUSK, 60]
+    ];
+    var ok = true;
+    for (var i = 0; i < want.size(); i++) {
+        var g = got[i] as Array<Number>;
+        var w = want[i] as Array<Number>;
+        if (g[0] != w[0] || g[1] != w[1]) {
+            logger.error("case " + i + " got " + g + " want " + w);
+            ok = false;
+        }
+    }
+    return ok;
+}
+
+(:test)
+function skyCountdownMissingNight(logger as Test.Logger) as Boolean {
+    var cases = SolarFixtures.cases();
+    // Denver summer without astronomical night, like a northern summer.
+    var noAstro = [SolarCalc.ASTRO_DAWN, SolarCalc.ASTRO_DUSK] as Array<Number>;
+    var ev = SkyTestUtil.shiftedDay(cases[0][5] as Array, 0, noAstro);
+    var days = [SkyTestUtil.shiftedDay(ev, -86400, noAstro), ev, SkyTestUtil.shiftedDay(ev, 86400, noAstro)];
+    var set = ev[SolarCalc.SUNSET] as Number;
+    var nDusk = ev[SolarCalc.NAUT_DUSK] as Number;
+    var tmrRise = (days[2] as Array<Number>)[SolarCalc.SUNRISE];
+    // Four phases with an astronomical night that never comes: twilight runs to tomorrow's day.
+    var a = Sky.countdown(set + 60, days, Sky.DAY, Sky.LEVEL_SUN, Sky.LEVEL_ASTRO);
+    // Day at astronomical twilight falls back to the next brighter one, nautical.
+    var b = Sky.countdown(nDusk - 60, days, Sky.DAY, Sky.LEVEL_ASTRO, -1);
+    var polarDay = Sky.countdown(0, [null, cases[3][5], null], Sky.DAY, Sky.LEVEL_SUN, -1);
+    var polarNight = Sky.countdown(0, [null, cases[4][5], null], Sky.CIVIL, Sky.LEVEL_SUN, Sky.LEVEL_NAUTICAL);
+    var ok = a[0] == Sky.CD_TWILIGHT && a[1] == tmrRise - set - 60
+        && b[0] == Sky.CD_UNTIL_DUSK && b[1] == 60
         && polarDay[0] == Sky.CD_NO_SUNSET && polarNight[0] == Sky.CD_NO_SUNRISE;
     if (!ok) {
-        logger.error("" + a + b + c + d + e + polarDay + polarNight);
+        logger.error("" + a + b + polarDay + polarNight);
     }
     return ok;
 }
@@ -174,19 +237,6 @@ function ringPhasesMergeWhenHidden(logger as Test.Logger) as Boolean {
         logger.error("bands " + ok + " altitudes " + okA);
     }
     return ok && okA;
-}
-
-(:test)
-function countdownMessagesFollowTicks(logger as Test.Logger) as Boolean {
-    var all = Sky.SHOW_ALL_MESSAGES;
-    var noLight = all & ~Sky.MSG_DAYLIGHT;
-    return Sky.messageShown(Sky.CD_DAYLIGHT, all)
-        && !Sky.messageShown(Sky.CD_DAYLIGHT, noLight)
-        && !Sky.messageShown(Sky.CD_NO_SUNSET, noLight)
-        && Sky.messageShown(Sky.CD_SUNRISE_IN, noLight)
-        && Sky.messageShown(Sky.CD_DARK_IN, noLight)
-        && !Sky.messageShown(Sky.CD_NO_SUNRISE, Sky.MSG_DARK)
-        && !Sky.messageShown(Sky.CD_NONE, all);
 }
 
 (:test)

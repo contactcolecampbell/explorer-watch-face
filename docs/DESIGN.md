@@ -10,7 +10,7 @@ Forerunner 55 (208×208, 8 colours) and scales to the bigger round MIP screens.
           SAT 5     ☁ 21°            date and weather
          ▲06:42      ▼17:58          sun times (sunrise/sunset or civil dawn/dusk)
      1x      21:47      34           time; goals met on the left, seconds on the right
-          4h40m of light             smart countdown
+        4h40m until sunset           smart countdown
         ♥ 62   ⚡ 88   ▭ 7d           fields 1-3 (upper row)
               👣 8.4k                 fields 4-6 (bottom row)
 ```
@@ -57,15 +57,28 @@ text. Strokes are at least 5 px, because thin 1-bit strokes vanish in dim light.
 
 ## Smart countdown
 
-| When | Shows |
-|---|---|
-| Before sunrise | `Sunrise in 1h20m` |
-| Day | `4h40m of light` (to sunset, or civil dusk if set) |
-| After sunset | `Dark in 34m` (to nautical dusk) |
-| Polar day or night | `No sunset today` / `No sunrise today` |
+The line counts down to the next change of light. "Day starts and ends at" picks the day's
+edges (level 0 sunrise and sunset, 1 civil, 2 nautical, 3 astronomical twilight); "Night starts
+and ends at" picks the night's edges for four phases.
 
-`Sky.countdown` picks the message and `Sky.messageShown` applies the user's ticks. A message
-that is turned off leaves the line empty for its part of the day.
+| Phase | Two phases | Four phases |
+|---|---|---|
+| Night | `9h40m until dawn` | `1h20m until dawn` (to the night's edge) |
+| Morning twilight | | `Twilight for 34m` (to the day's edge) |
+| Day | `4h40m until dusk` | `4h40m until dusk` |
+| Evening twilight | | `Dusk for 34m` (to the night's edge) |
+| Polar day or night | `No sunset today` / `No sunrise today` | same |
+
+With the day at sunrise and sunset, "dawn" and "dusk" at the day's edge read "sunrise" and
+"sunset". `Sky.countdown` takes yesterday's, today's and tomorrow's sun times
+(`SkyModel.days`) and returns the first edge after now, so a dusk that runs past midnight
+still counts. Edge cases:
+
+- Four phases with a night no darker than the day counts like two phases.
+- If the sun doesn't get as low as the day's edge (no astronomical night in a northern summer),
+  the day uses the next brighter level that it does reach.
+- If it doesn't get as low as the night's edge, there is no night: the evening twilight shows
+  `Twilight for` and counts to the next day's start.
 
 ## Step goal in the clock
 
@@ -112,7 +125,7 @@ installed from the Connect IQ Store (or its beta), not side-loaded.
 | Time | format (24 h with leading zero by default; also used for sun times), font, time colour, accent colour, step goal fill, seconds after a wrist raise |
 | Data fields | fields 1-3 (upper row), fields 4-6 (bottom row) |
 | Sun and weather | sun times row, weather next to the date |
-| Countdown messages | sunrise, daylight and dark messages (checkboxes), daylight end (sunset or civil dusk) |
+| Countdown | off, two phases or four phases; day starts and ends at (sunrise and sunset, civil, nautical, astronomical twilight); night starts and ends at (civil, nautical, astronomical; four phases only) |
 | Sky ring (switch) | width, hour marks, moon phase, dim at night, rain and snow marks |
 | Sun phases on the ring | golden hour, civil, nautical, astronomical twilight (checkboxes) |
 | Fixed location (switch) | latitude, longitude |

@@ -144,63 +144,78 @@ module Sky {
         return out;
     }
 
-    // Smart countdown kinds.
+    // Countdown modes (the CountdownMode setting).
+    enum { COUNT_OFF = 0, COUNT_TWO = 1, COUNT_FOUR = 2 }
+
+    // Where day or night starts and ends (the CountdownTarget and NightBoundary settings):
+    // 0 sunrise and sunset, 1 civil, 2 nautical, 3 astronomical twilight. Level l rises at
+    // SolarCalc index SUNRISE - l and sets at SUNSET + l.
+    enum { LEVEL_SUN = 0, LEVEL_CIVIL = 1, LEVEL_NAUTICAL = 2, LEVEL_ASTRO = 3 }
+
+    // Countdown kinds: what the line counts down to.
     enum {
         CD_NONE,
-        CD_SUNRISE_IN,   // before sunrise (tonight or this morning)
-        CD_DAYLIGHT,     // daylight left until sunset (or civil dusk)
-        CD_DARK_IN,      // after sunset, until nautical dusk
-        CD_NO_SUNSET,    // polar day
-        CD_NO_SUNRISE    // polar night
+        CD_UNTIL_DAWN,      // night: to the end of the night
+        CD_UNTIL_SUNRISE,   // night, two phases with day at sunrise and sunset
+        CD_TWILIGHT,        // four phases, morning twilight: to the start of the day
+        CD_UNTIL_DUSK,      // day: to the end of the day
+        CD_UNTIL_SUNSET,    // day ending at sunset
+        CD_DUSK,            // four phases, evening twilight: to the start of the night
+        CD_NO_SUNSET,       // polar day
+        CD_NO_SUNRISE       // polar night
     }
 
-    // Returns [kind, seconds]. events: SolarCalc.getTimes() for today; nextSunrise: tomorrow's
-    // sunrise or null; noonBand: band at solar noon; toCivil: count daylight to civil dusk.
-    function countdown(now as Number, events as Array<Number or Null>, nextSunrise as Number?,
-                       noonBand as Number, toCivil as Boolean) as Array<Number> {
-        var rise = events[SolarCalc.SUNRISE];
-        var set = events[SolarCalc.SUNSET];
-        if (rise == null && set == null) {
+    // The day level a day really has: the chosen one, or the next brighter one if the sun doesn't
+    // get that low (no astronomical night in a northern summer). -1 if the sun doesn't even rise
+    // and set (polar day or night).
+    function dayLevel(ev as Array<Number or Null>, level as Number) as Number {
+        for (var l = level; l >= LEVEL_SUN; l--) {
+            if (ev[SolarCalc.SUNRISE - l] != null && ev[SolarCalc.SUNSET + l] != null) {
+                return l;
+            }
+        }
+        return -1;
+    }
+
+    // Returns [kind, seconds to the next change]. days: SolarCalc.getTimes() for yesterday, today
+    // and tomorrow (yesterday's dusk can fall after midnight; any entry may be null). noonBand:
+    // band at today's solar noon. day: where day starts and ends. night: where night starts and
+    // ends for four phases, or -1 for two phases. Four phases needs a night darker than the day;
+    // otherwise it counts like two. A night that never comes (the sun doesn't get that low) leaves
+    // twilight running through to the next day.
+    function countdown(now as Number, days as Array, noonBand as Number, day as Number,
+                       night as Number) as Array<Number> {
+        var today = days[1] as Array<Number or Null>?;
+        if (today == null || dayLevel(today, day) < 0) {
             return [noonBand >= GOLDEN ? CD_NO_SUNSET : CD_NO_SUNRISE, 0];
         }
-        if (rise != null && now < rise) {
-            return [CD_SUNRISE_IN, rise - now];
-        }
-        var end = set;
-        if (toCivil && events[SolarCalc.CIVIL_DUSK] != null) {
-            end = events[SolarCalc.CIVIL_DUSK];
-        }
-        if (end != null && now < end) {
-            return [CD_DAYLIGHT, end - now];
-        }
-        var dark = events[SolarCalc.NAUT_DUSK];
-        if (dark != null && now < dark) {
-            return [CD_DARK_IN, dark - now];
-        }
-        if (nextSunrise != null && now < nextSunrise) {
-            return [CD_SUNRISE_IN, nextSunrise - now];
+        var four = night > day;
+        for (var d = 0; d < days.size(); d++) {
+            var ev = days[d] as Array<Number or Null>?;
+            if (ev == null) {
+                continue;
+            }
+            var l = dayLevel(ev, day);
+            if (l < 0) {
+                continue;
+            }
+            var rise = ev[SolarCalc.SUNRISE - l] as Number;
+            var set = ev[SolarCalc.SUNSET + l] as Number;
+            var t = four ? ev[SolarCalc.SUNRISE - night] : null;
+            if (t != null && now < t) {
+                return [CD_UNTIL_DAWN, t - now];
+            }
+            if (now < rise) {
+                return [four ? CD_TWILIGHT : (l == LEVEL_SUN ? CD_UNTIL_SUNRISE : CD_UNTIL_DAWN), rise - now];
+            }
+            if (now < set) {
+                return [l == LEVEL_SUN ? CD_UNTIL_SUNSET : CD_UNTIL_DUSK, set - now];
+            }
+            t = four ? ev[SolarCalc.SUNSET + night] : null;
+            if (t != null && now < t) {
+                return [CD_DUSK, t - now];
+            }
         }
         return [CD_NONE, 0];
-    }
-
-    // Countdown messages the user can turn off, as bits of a mask.
-    enum { MSG_SUNRISE = 1, MSG_DAYLIGHT = 2, MSG_DARK = 4 }
-    const SHOW_ALL_MESSAGES = 7;
-
-    // Whether a countdown kind is shown. "No sunrise today" goes with the sunrise message and
-    // "No sunset today" with the daylight one. A hidden message leaves the row empty for its part
-    // of the day rather than showing a different countdown.
-    function messageShown(kind as Number, shown as Number) as Boolean {
-        switch (kind) {
-            case CD_SUNRISE_IN:
-            case CD_NO_SUNRISE:
-                return (shown & MSG_SUNRISE) != 0;
-            case CD_DAYLIGHT:
-            case CD_NO_SUNSET:
-                return (shown & MSG_DAYLIGHT) != 0;
-            case CD_DARK_IN:
-                return (shown & MSG_DARK) != 0;
-        }
-        return false;
     }
 }

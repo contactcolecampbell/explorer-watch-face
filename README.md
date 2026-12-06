@@ -20,8 +20,10 @@ sample data.*
   more, white for snow, read from the forecast your phone sends to the watch.
 - **Step goal in the clock.** The digits fill from the bottom as you near your step goal. After
   each goal they refill in the next colour, with 1x, 2x... beside the time.
-- **Smart countdown.** One line that changes through the day: "Sunrise in 1h20m", "4h40m of
-  light", "Dark in 34m". Each message can be turned off.
+- **Smart countdown.** One line that counts down to the next change of light: "4h40m until
+  sunset", "9h20m until sunrise". Day and night can change at sunrise and sunset or at civil,
+  nautical or astronomical twilight. Four phases adds the twilight in between: "Twilight for
+  34m", "Dusk for 19m".
 - **Sun times, date and weather.** Sunrise and sunset or civil dawn and dusk.
 - **Up to six data fields** in two rows of three, each row centred on what it holds: heart
   rate, resting heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %,

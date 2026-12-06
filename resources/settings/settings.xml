@@ -252,19 +252,26 @@
         </setting>
     </group>
     <group id="GroupMessages" title="@Strings.GroupMessagesTitle" description="@Strings.GroupMessagesDesc">
-        <setting propertyKey="@Properties.MsgSunrise" title="@Strings.MsgSunriseTitle">
-            <settingConfig type="boolean"/>
-        </setting>
-        <setting propertyKey="@Properties.MsgDaylight" title="@Strings.MsgDaylightTitle">
-            <settingConfig type="boolean"/>
-        </setting>
-        <setting propertyKey="@Properties.MsgDark" title="@Strings.MsgDarkTitle">
-            <settingConfig type="boolean"/>
+        <setting propertyKey="@Properties.CountdownMode" title="@Strings.CountdownModeTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.CountOff</listEntry>
+                <listEntry value="1">@Strings.CountTwo</listEntry>
+                <listEntry value="2">@Strings.CountFour</listEntry>
+            </settingConfig>
         </setting>
         <setting propertyKey="@Properties.CountdownTarget" title="@Strings.CountdownTitle">
             <settingConfig type="list">
                 <listEntry value="0">@Strings.CountSunset</listEntry>
                 <listEntry value="1">@Strings.CountCivil</listEntry>
+                <listEntry value="2">@Strings.CountNautical</listEntry>
+                <listEntry value="3">@Strings.CountAstro</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.NightBoundary" title="@Strings.NightBoundaryTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.CountCivil</listEntry>
+                <listEntry value="2">@Strings.CountNautical</listEntry>
+                <listEntry value="3">@Strings.CountAstro</listEntry>
             </settingConfig>
         </setting>
     </group>

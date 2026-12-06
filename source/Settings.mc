@@ -12,7 +12,9 @@ module Settings {
     var _ringWidth as Number = 6;
     var _showRing as Boolean = true;
     var _ringPhases as Number = Sky.SHOW_ALL_BANDS;
-    var _messages as Number = Sky.SHOW_ALL_MESSAGES;
+    var _countdownMode as Number = Sky.COUNT_TWO;
+    var _dayLevel as Number = Sky.LEVEL_SUN;
+    var _nightLevel as Number = Sky.LEVEL_NAUTICAL;
     var _hourTicks as Number = 0;
     var _moonMarker as Boolean = true;
     var _nightDim as Boolean = true;
@@ -21,7 +23,6 @@ module Settings {
     var _timeFont as Number = FONT_OSWALD;
     var _timeFormat as Number = TIME_24_ZERO;
     var _sunTimesCivil as Boolean = true;
-    var _countdownToCivil as Boolean = false;
     var _showWeather as Boolean = true;
     var _fields as Array<Number> = [1, 8, 3, 2, 0, 0] as Array<Number>;
     var _stepStyle as Number = STEPS_CLOCK;
@@ -38,8 +39,10 @@ module Settings {
         _showRing = bool("ShowRing", true);
         _ringPhases = flags([["RingAstro", 1 << Sky.ASTRO], ["RingNautical", 1 << Sky.NAUTICAL],
                              ["RingCivil", 1 << Sky.CIVIL], ["RingGolden", 1 << Sky.GOLDEN]] as Array<Array>);
-        _messages = flags([["MsgSunrise", Sky.MSG_SUNRISE], ["MsgDaylight", Sky.MSG_DAYLIGHT],
-                           ["MsgDark", Sky.MSG_DARK]] as Array<Array>);
+        _countdownMode = inRange(num("CountdownMode", Sky.COUNT_TWO), Sky.COUNT_OFF, Sky.COUNT_FOUR, Sky.COUNT_TWO);
+        _dayLevel = inRange(num("CountdownTarget", Sky.LEVEL_SUN), Sky.LEVEL_SUN, Sky.LEVEL_ASTRO, Sky.LEVEL_SUN);
+        _nightLevel = inRange(num("NightBoundary", Sky.LEVEL_NAUTICAL), Sky.LEVEL_CIVIL, Sky.LEVEL_ASTRO,
+                              Sky.LEVEL_NAUTICAL);
         _hourTicks = num("HourTicks", 0);
         _moonMarker = bool("MoonMarker", true);
         _nightDim = bool("NightDim", true);
@@ -48,7 +51,6 @@ module Settings {
         _timeFont = num("TimeFont", FONT_OSWALD);
         _timeFormat = num("TimeFormat", TIME_24_ZERO);
         _sunTimesCivil = num("SunTimes", 1) == 1;
-        _countdownToCivil = num("CountdownTarget", 0) == 1;
         _showWeather = bool("ShowWeather", true);
         _stepStyle = num("StepStyle", STEPS_CLOCK);
         _rainMarks = bool("RainMarks", true);
@@ -70,6 +72,10 @@ module Settings {
             }
         }
         return m;
+    }
+
+    function inRange(v as Number, lo as Number, hi as Number, def as Number) as Number {
+        return v >= lo && v <= hi ? v : def;
     }
 
     function ensure() as Void {
@@ -113,7 +119,9 @@ module Settings {
     function ringWidth() as Number { ensure(); return _ringWidth; }
     function showRing() as Boolean { ensure(); return _showRing; }
     function ringPhases() as Number { ensure(); return _ringPhases; }
-    function countdownMessages() as Number { ensure(); return _messages; }
+    function countdownMode() as Number { ensure(); return _countdownMode; }
+    function dayLevel() as Number { ensure(); return _dayLevel; }
+    function nightLevel() as Number { ensure(); return _nightLevel; }
     function hourTicks() as Number { ensure(); return _hourTicks; }
     function moonMarker() as Boolean { ensure(); return _moonMarker; }
     function nightDim() as Boolean { ensure(); return _nightDim; }
@@ -122,7 +130,6 @@ module Settings {
     function timeFont() as Number { ensure(); return _timeFont; }
     function timeFormat() as Number { ensure(); return _timeFormat; }
     function sunTimesCivil() as Boolean { ensure(); return _sunTimesCivil; }
-    function countdownToCivil() as Boolean { ensure(); return _countdownToCivil; }
     function showWeather() as Boolean { ensure(); return _showWeather; }
     function stepStyle() as Number { ensure(); return _stepStyle; }
     function rainMarks() as Boolean { ensure(); return _rainMarks; }

@@ -395,26 +395,25 @@ class SunView extends WatchUi.WatchFace {
     }
 
     private function drawCountdown(dc as Graphics.Dc, now as Number, minute as Number) as Void {
-        var ev = _model.events;
-        if (ev == null) {
+        var days = _model.days;
+        var mode = Settings.countdownMode();
+        if (days == null || mode == Sky.COUNT_OFF) {
             return;
         }
-        var shown = Settings.countdownMessages();
-        if (shown == 0) {
-            return;
-        }
-        var cd = Sky.countdown(now, ev, _model.nextSunrise, _model.noonBand, Settings.countdownToCivil());
-        if (!Sky.messageShown(cd[0], shown)) {
-            return;
-        }
+        var cd = Sky.countdown(now, days, _model.noonBand, Settings.dayLevel(),
+                               mode == Sky.COUNT_FOUR ? Settings.nightLevel() : -1);
+        var d = Fmt.duration(cd[1]);
         var text;
         var color = CYAN;
         switch (cd[0]) {
-            case Sky.CD_SUNRISE_IN: text = "Sunrise in " + Fmt.duration(cd[1]); break;
-            case Sky.CD_DAYLIGHT:   text = Fmt.duration(cd[1]) + " of light"; color = Settings.accentColor(); break;
-            case Sky.CD_DARK_IN:    text = "Dark in " + Fmt.duration(cd[1]); break;
-            case Sky.CD_NO_SUNSET:  text = "No sunset today"; color = Settings.accentColor(); break;
-            case Sky.CD_NO_SUNRISE: text = "No sunrise today"; break;
+            case Sky.CD_UNTIL_DAWN:    text = d + " until dawn"; break;
+            case Sky.CD_UNTIL_SUNRISE: text = d + " until sunrise"; break;
+            case Sky.CD_TWILIGHT:      text = "Twilight for " + d; break;
+            case Sky.CD_UNTIL_DUSK:    text = d + " until dusk"; color = Settings.accentColor(); break;
+            case Sky.CD_UNTIL_SUNSET:  text = d + " until sunset"; color = Settings.accentColor(); break;
+            case Sky.CD_DUSK:          text = "Dusk for " + d; break;
+            case Sky.CD_NO_SUNSET:     text = "No sunset today"; color = Settings.accentColor(); break;
+            case Sky.CD_NO_SUNRISE:    text = "No sunrise today"; break;
             default: return;
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);

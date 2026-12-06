@@ -13,10 +13,9 @@
     <property id="Field6" type="number">0</property>
     <property id="SunTimes" type="number">1</property>
     <property id="ShowWeather" type="boolean">true</property>
-    <property id="MsgSunrise" type="boolean">true</property>
-    <property id="MsgDaylight" type="boolean">true</property>
-    <property id="MsgDark" type="boolean">true</property>
+    <property id="CountdownMode" type="number">1</property>
     <property id="CountdownTarget" type="number">0</property>
+    <property id="NightBoundary" type="number">2</property>
     <property id="ShowRing" type="boolean">true</property>
     <property id="RingWidth" type="number">6</property>
     <property id="HourTicks" type="number">0</property>

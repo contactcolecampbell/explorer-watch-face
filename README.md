@@ -21,10 +21,11 @@ sample data.*
 - **Step goal in the clock.** The digits fill from the bottom as you near your step goal. After
   each goal they refill in the next colour, with 1x, 2x... beside the time.
 - **Smart countdown.** One line that counts down to the next change of light: "4h40m until
-  dark", "9h20m until morning". Day and night can change at sunrise and sunset or at civil,
-  nautical or astronomical twilight. Four phases adds the twilight in between: "Twilight for
-  34m", "Dusk for 19m".
-- **Sun times, date and weather.** Sunrise and sunset or civil dawn and dusk.
+  dark" by day, "9h20m until morning" at night. You choose where light and dark change: at
+  sunrise and sunset, or at civil, nautical or astronomical twilight. Four phases counts the
+  twilight separately: "1h20m until dawn", "Twilight for 34m", "4h40m until dusk", "Dusk for
+  19m".
+- **Sun times, date and weather.** Civil dawn and dusk (the default) or sunrise and sunset.
 - **Up to six data fields** in two rows of three, each row centred on what it holds: heart
   rate, resting heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %,
   distance, calories, active minutes, floors, altitude, battery days or %, notifications,

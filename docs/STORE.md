@@ -43,8 +43,8 @@ beta on the watch. Remove one of them from the watch face list to avoid confusio
 
 **Category:** Watch face
 
-**Short description:** A 24-hour sky ring with sun phases, rain and snow forecast, and a clock
-that fills with your steps.
+**Short description:** A 24-hour sky ring with sun phases, rain and snow, a countdown to dark
+or morning, and a clock that fills with your steps.
 
 **Description:**
 
@@ -52,41 +52,51 @@ that fills with your steps.
 > twilight, golden hour and day where you are, with a sun marker by day and the moon in its
 > current phase at night. Coming rain is marked hour by hour in cyan, and snow in white.
 >
-> The time is big and bold for easy reading at night, and its digits fill up as you walk
-> towards your step goal. Each time you reach it they refill in a new colour, with 1x, 2x...
-> beside the time.
+> The time is big and bold for easy reading at night, and its digits fill up as you walk towards
+> your step goal. Each time you reach it they refill in a new colour, with 1x, 2x... beside the
+> time.
 >
-> One line under the time counts down to the next change of light: "4h40m until dark",
-> "9h20m until morning". Day and night can change at sunrise and sunset or at civil, nautical
-> or astronomical twilight, and four phases adds the twilight in between: "Twilight for 34m",
-> "Dusk for 19m".
+> One line under the time counts down to the next change of light: "4h40m until dark" by day,
+> "9h20m until morning" at night. You choose where light and dark change: at sunrise and sunset,
+> or at civil, nautical or astronomical twilight. Four phases counts the twilight separately:
+> "1h20m until dawn", "Twilight for 34m", "4h40m until dusk", "Dusk for 19m".
 >
-> Also on the face: sunrise and sunset (or civil dawn and dusk), the date and weather, seconds
+> Also on the face: civil dawn and dusk (or sunrise and sunset), the date and weather, seconds
 > after a wrist raise, and up to six data fields in two rows. Choose from heart rate, resting
 > heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %, distance,
 > calories, active minutes, floors, altitude, battery days or %, notifications, temperature,
-> feels like, today's high and low, chance of rain, humidity, wind, pressure, sunrise, sunset, day
-> length change and moon. Each row centres on the fields it holds.
+> feels like, today's high and low, chance of rain, humidity, wind, pressure, sunrise, sunset,
+> day length change and moon. Each row centres on the fields it holds.
 >
 > Settings in the Connect IQ app or Garmin Express:
-> - which sun phases colour the ring, and where the countdown's day and night change
-> - time format (24-hour with a leading zero by default, or 12-hour), font and colours
-> - ring width, hour marks, moon, rain and snow marks
+> - time format (24-hour with a leading zero by default, 24-hour, 12-hour or same as the watch),
+>   four clock fonts or the system font, time and accent colours, the step goal fill and seconds
 > - up to six data fields, three per row (set any to None)
+> - the sun times row (civil dawn and dusk, or sunrise and sunset) and the weather
+> - the countdown: off, two phases or four, and where day and night start and end
+> - the sky ring: on or off, width, hour marks, moon, dimming at night, rain and snow marks, and
+>   which sun phases get their own colour
 > - a fixed location instead of following the watch
 >
 > Explorer follows you when you travel: it uses the newest location your watch knows, from your
 > last activity or from the weather your phone sends. It never turns on GPS. It runs no
 > background tasks and draws the face once a minute, so it's light on the battery.
 >
-> Weather and the rain forecast need the watch connected to Garmin Connect on your phone.
-> Fields your watch has no sensor for show "--".
+> Weather and the rain forecast need the watch connected to Garmin Connect on your phone. Fields
+> your watch has no sensor for show "--".
 >
 > Free and open source (MIT): https://github.com/contactcolecampbell/explorer-watch-face
-> Sun maths based on suncalc, (c) 2014 Vladimir Agafonkin, BSD-2-Clause. Clock fonts under the
-> SIL Open Font License: Oswald, League Gothic, Barlow Condensed and Fira Sans Condensed.
+> Sun maths based on suncalc, (c) 2014 Vladimir Agafonkin, BSD-2-Clause. Fonts under the SIL
+> Open Font License: Oswald, League Gothic, Barlow Condensed and Fira Sans Condensed.
 
-**What's new (1.0.0):** First release.
+**What's new** (changes since the last upload of the same app):
+
+| App | Version | What's new |
+|---|---|---|
+| Beta | 1.0.0 | First beta. |
+| Beta | 1.0.1 | Data fields in the face's own font. Countdown in two or four phases, with a choice of where day and night change. |
+| Beta | 1.0.2 | The two-phase countdown reads "4h40m until dark" and "9h20m until morning", wherever you set the day to start and end. |
+| Release | 1.0.0 | First release. |
 
 **Screenshots** (each under the store's 150 KB limit): `docs/screenshots/explorer-watch.png` (on
 the watch), `explorer-face.png` (the face alone) and `explorer-fields.png` (two rows of fields,
@@ -111,7 +121,7 @@ bit Color".
 
 | Field | Value |
 |---|---|
-| Version | 1.0.0, raised on every upload |
+| Version | 1.0.0 for each app's first upload, raised on every upload (the beta is at 1.0.2) |
 | Price | Free; no in-app purchases or trial |
 | Languages | English |
 | Website / source | https://github.com/contactcolecampbell/explorer-watch-face |

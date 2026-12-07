@@ -136,11 +136,11 @@ function skyCountdown(logger as Test.Logger) as Boolean {
         Sky.countdown(yAstroDusk - 60, days, Sky.DAY, SUN, AST)
     ];
     var want = [
-        [Sky.CD_UNTIL_SUNRISE, 3600], [Sky.CD_UNTIL_SUNSET, 100], [Sky.CD_UNTIL_SUNRISE, tmr[SolarCalc.SUNRISE] - set - 60],
-        [Sky.CD_UNTIL_DAWN, 60], [Sky.CD_UNTIL_DUSK, cDusk - set - 60],
+        [Sky.CD_UNTIL_MORNING, 3600], [Sky.CD_UNTIL_DARK, 100], [Sky.CD_UNTIL_MORNING, tmr[SolarCalc.SUNRISE] - set - 60],
+        [Sky.CD_UNTIL_MORNING, 60], [Sky.CD_UNTIL_DARK, cDusk - set - 60],
         [Sky.CD_UNTIL_DAWN, 60], [Sky.CD_TWILIGHT, rise - nDawn - 60], [Sky.CD_UNTIL_SUNSET, set - rise - 60],
         [Sky.CD_DUSK, nDusk - set - 60], [Sky.CD_UNTIL_DAWN, tmr[SolarCalc.NAUT_DAWN] - nDusk - 60],
-        [Sky.CD_UNTIL_DUSK, nDusk - set - 60],
+        [Sky.CD_UNTIL_DARK, nDusk - set - 60],
         [Sky.CD_DUSK, 60]
     ];
     var ok = true;
@@ -172,7 +172,7 @@ function skyCountdownMissingNight(logger as Test.Logger) as Boolean {
     var polarDay = Sky.countdown(0, [null, cases[3][5], null], Sky.DAY, Sky.LEVEL_SUN, -1);
     var polarNight = Sky.countdown(0, [null, cases[4][5], null], Sky.CIVIL, Sky.LEVEL_SUN, Sky.LEVEL_NAUTICAL);
     var ok = a[0] == Sky.CD_TWILIGHT && a[1] == tmrRise - set - 60
-        && b[0] == Sky.CD_UNTIL_DUSK && b[1] == 60
+        && b[0] == Sky.CD_UNTIL_DARK && b[1] == 60
         && polarDay[0] == Sky.CD_NO_SUNSET && polarNight[0] == Sky.CD_NO_SUNRISE;
     if (!ok) {
         logger.error("" + a + b + polarDay + polarNight);

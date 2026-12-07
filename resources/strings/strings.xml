@@ -9,7 +9,7 @@
     <string id="GroupSunTitle">Sun and weather</string>
     <string id="GroupSunDesc">The row of sun times under the date, and the weather next to the date.</string>
     <string id="GroupMessagesTitle">Countdown</string>
-    <string id="GroupMessagesDesc">The line under the time counts down to the next change of light. Two phases: until dusk by day, until dawn at night. Four phases adds the twilight between them: until dawn, twilight, until dusk, dusk. The night setting is used only with four phases, and only if it is darker than the day setting.</string>
+    <string id="GroupMessagesDesc">The line under the time counts down to the next change of light. Two phases: until dark by day, until morning at night. Four phases adds the twilight between them: until dawn, twilight, until dusk, dusk. The night setting is used only with four phases, and only if it is darker than the day setting.</string>
     <string id="GroupRingTitle">Sky ring</string>
     <string id="GroupRingDesc">The 24-hour ring around the edge: midnight at the bottom, noon at the top, with a sun or moon marker at the current time. Rain and snow marks show the coming hours with a 50 % chance or more.</string>
     <string id="GroupPhasesTitle">Sun phases on the ring</string>

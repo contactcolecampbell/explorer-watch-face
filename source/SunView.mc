@@ -406,8 +406,9 @@ class SunView extends WatchUi.WatchFace {
         var text;
         var color = CYAN;
         switch (cd[0]) {
+            case Sky.CD_UNTIL_MORNING: text = d + " until morning"; break;
+            case Sky.CD_UNTIL_DARK:    text = d + " until dark"; color = Settings.accentColor(); break;
             case Sky.CD_UNTIL_DAWN:    text = d + " until dawn"; break;
-            case Sky.CD_UNTIL_SUNRISE: text = d + " until sunrise"; break;
             case Sky.CD_TWILIGHT:      text = "Twilight for " + d; break;
             case Sky.CD_UNTIL_DUSK:    text = d + " until dusk"; color = Settings.accentColor(); break;
             case Sky.CD_UNTIL_SUNSET:  text = d + " until sunset"; color = Settings.accentColor(); break;

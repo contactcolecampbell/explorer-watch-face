@@ -155,11 +155,12 @@ module Sky {
     // Countdown kinds: what the line counts down to.
     enum {
         CD_NONE,
-        CD_UNTIL_DAWN,      // night: to the end of the night
-        CD_UNTIL_SUNRISE,   // night, two phases with day at sunrise and sunset
+        CD_UNTIL_MORNING,   // two phases, night: to the start of the day
+        CD_UNTIL_DARK,      // two phases, day: to the end of the day
+        CD_UNTIL_DAWN,      // four phases, night: to the end of the night
         CD_TWILIGHT,        // four phases, morning twilight: to the start of the day
-        CD_UNTIL_DUSK,      // day: to the end of the day
-        CD_UNTIL_SUNSET,    // day ending at sunset
+        CD_UNTIL_DUSK,      // four phases, day: to the end of the day
+        CD_UNTIL_SUNSET,    // four phases, day ending at sunset
         CD_DUSK,            // four phases, evening twilight: to the start of the night
         CD_NO_SUNSET,       // polar day
         CD_NO_SUNRISE       // polar night
@@ -206,10 +207,10 @@ module Sky {
                 return [CD_UNTIL_DAWN, t - now];
             }
             if (now < rise) {
-                return [four ? CD_TWILIGHT : (l == LEVEL_SUN ? CD_UNTIL_SUNRISE : CD_UNTIL_DAWN), rise - now];
+                return [four ? CD_TWILIGHT : CD_UNTIL_MORNING, rise - now];
             }
             if (now < set) {
-                return [l == LEVEL_SUN ? CD_UNTIL_SUNSET : CD_UNTIL_DUSK, set - now];
+                return [four ? (l == LEVEL_SUN ? CD_UNTIL_SUNSET : CD_UNTIL_DUSK) : CD_UNTIL_DARK, set - now];
             }
             t = four ? ev[SolarCalc.SUNSET + night] : null;
             if (t != null && now < t) {

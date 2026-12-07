@@ -56,8 +56,8 @@ that fills with your steps.
 > towards your step goal. Each time you reach it they refill in a new colour, with 1x, 2x...
 > beside the time.
 >
-> One line under the time counts down to the next change of light: "4h40m until sunset",
-> "9h20m until sunrise". Day and night can change at sunrise and sunset or at civil, nautical
+> One line under the time counts down to the next change of light: "4h40m until dark",
+> "9h20m until morning". Day and night can change at sunrise and sunset or at civil, nautical
 > or astronomical twilight, and four phases adds the twilight in between: "Twilight for 34m",
 > "Dusk for 19m".
 >

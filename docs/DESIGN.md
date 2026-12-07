@@ -10,7 +10,7 @@ Forerunner 55 (208×208, 8 colours) and scales to the bigger round MIP screens.
           SAT 5     ☁ 21°            date and weather
          ▲06:42      ▼17:58          sun times (sunrise/sunset or civil dawn/dusk)
      1x      21:47      34           time; goals met on the left, seconds on the right
-        4h40m until sunset           smart countdown
+        4h40m until dark             smart countdown
         ♥ 62   ⚡ 88   ▭ 7d           fields 1-3 (upper row)
               👣 8.4k                 fields 4-6 (bottom row)
 ```
@@ -63,16 +63,16 @@ and ends at" picks the night's edges for four phases.
 
 | Phase | Two phases | Four phases |
 |---|---|---|
-| Night | `9h40m until dawn` | `1h20m until dawn` (to the night's edge) |
+| Night | `9h40m until morning` | `1h20m until dawn` (to the night's edge) |
 | Morning twilight | | `Twilight for 34m` (to the day's edge) |
-| Day | `4h40m until dusk` | `4h40m until dusk` |
+| Day | `4h40m until dark` | `4h40m until dusk` |
 | Evening twilight | | `Dusk for 34m` (to the night's edge) |
 | Polar day or night | `No sunset today` / `No sunrise today` | same |
 
-With the day at sunrise and sunset, "dawn" and "dusk" at the day's edge read "sunrise" and
-"sunset". `Sky.countdown` takes yesterday's, today's and tomorrow's sun times
-(`SkyModel.days`) and returns the first edge after now, so a dusk that runs past midnight
-still counts. Edge cases:
+Two phases always say "until dark" and "until morning", wherever the day's edges are. In four
+phases with the day at sunrise and sunset, the day reads `until sunset`. `Sky.countdown` takes
+yesterday's, today's and tomorrow's sun times (`SkyModel.days`) and returns the first edge after
+now, so a dusk that runs past midnight still counts. Edge cases:
 
 - Four phases with a night no darker than the day counts like two phases.
 - If the sun doesn't get as low as the day's edge (no astronomical night in a northern summer),

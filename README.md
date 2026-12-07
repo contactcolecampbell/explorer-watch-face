@@ -21,7 +21,7 @@ sample data.*
 - **Step goal in the clock.** The digits fill from the bottom as you near your step goal. After
   each goal they refill in the next colour, with 1x, 2x... beside the time.
 - **Smart countdown.** One line that counts down to the next change of light: "4h40m until
-  sunset", "9h20m until sunrise". Day and night can change at sunrise and sunset or at civil,
+  dark", "9h20m until morning". Day and night can change at sunrise and sunset or at civil,
   nautical or astronomical twilight. Four phases adds the twilight in between: "Twilight for
   34m", "Dusk for 19m".
 - **Sun times, date and weather.** Sunrise and sunset or civil dawn and dusk.

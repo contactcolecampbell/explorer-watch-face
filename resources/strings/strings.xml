@@ -52,7 +52,7 @@
     <string id="FNone">None</string>
     <string id="FHeartRate">Heart rate</string>
     <string id="FSteps">Steps</string>
-    <string id="FBatteryDays">Battery (days)</string>
+    <string id="FBatteryDays">Battery (days, hours under 2)</string>
     <string id="FNotifications">Notifications</string>
     <string id="FCalories">Calories</string>
     <string id="FDistance">Distance</string>

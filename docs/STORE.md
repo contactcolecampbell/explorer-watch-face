@@ -64,9 +64,9 @@ or morning, and a clock that fills with your steps.
 > Also on the face: civil dawn and dusk (or sunrise and sunset), the date and weather, seconds
 > after a wrist raise, and up to six data fields in two rows. Choose from heart rate, resting
 > heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %, distance,
-> calories, active minutes, floors, altitude, battery days or %, notifications, temperature,
-> feels like, today's high and low, chance of rain, humidity, wind, pressure, sunrise, sunset,
-> day length change and moon. Each row centres on the fields it holds.
+> calories, active minutes, floors, altitude, battery days (hours when under 2 days) or %,
+> notifications, temperature, feels like, today's high and low, chance of rain, humidity, wind,
+> pressure, sunrise, sunset, day length change and moon. Each row centres on the fields it holds.
 >
 > Settings in the Connect IQ app or Garmin Express:
 > - time format (24-hour with a leading zero by default, 24-hour, 12-hour or same as the watch),
@@ -95,7 +95,7 @@ or morning, and a clock that fills with your steps.
 |---|---|---|
 | Beta | 1.0.0 | First beta. |
 | Beta | 1.0.1 | Data fields in the face's own font. Countdown in two or four phases, with a choice of where day and night change. |
-| Beta | 1.0.2 | The two-phase countdown reads "4h40m until dark" and "9h20m until morning", wherever you set the day to start and end. |
+| Beta | 1.0.2 | The two-phase countdown reads "4h40m until dark" and "9h20m until morning", wherever you set the day to start and end. The battery field shows hours instead of days when less than 2 days are left. |
 | Release | 1.0.0 | First release. |
 
 **Screenshots** (each under the store's 150 KB limit): `docs/screenshots/explorer-watch.png` (on

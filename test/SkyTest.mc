@@ -196,6 +196,21 @@ function batteryEstimateLearnsRate(logger as Test.Logger) as Boolean {
     return ok;
 }
 
+// Battery time left: whole days from 2 days up, whole hours below that.
+(:test)
+function batteryLeftSwitchesToHours(logger as Test.Logger) as Boolean {
+    var got = [Fmt.batteryLeft(14.3), Fmt.batteryLeft(2.0), Fmt.batteryLeft(1.99), Fmt.batteryLeft(1.0),
+               Fmt.batteryLeft(0.05), Fmt.batteryLeft(0.02)];
+    var want = ["14d", "2d", "47h", "24h", "1h", "<1h"];
+    for (var i = 0; i < want.size(); i++) {
+        if (!got[i].equals(want[i])) {
+            logger.error("got " + got + " want " + want);
+            return false;
+        }
+    }
+    return true;
+}
+
 // Rain marks: keeps the hour under way and later rainy hours; drops ended hours, low or missing
 // chances, and hours 23 h ahead (they would wrap onto the coming hours).
 (:test)

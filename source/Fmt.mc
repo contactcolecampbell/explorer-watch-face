@@ -40,6 +40,15 @@ module Fmt {
         return m.format("%d") + "m";
     }
 
+    // Battery time left: whole days ("5d"), or whole hours under 2 days ("47h", "<1h").
+    function batteryLeft(days as Numeric) as String {
+        if (days >= 2) {
+            return days.toNumber().format("%d") + "d";
+        }
+        var h = (days.toFloat() * 24.0).toNumber();
+        return h < 1 ? "<1h" : h.format("%d") + "h";
+    }
+
     // "+1m42s", "-58s"
     function signedDuration(sec as Number) as String {
         var sign = sec < 0 ? "-" : "+";

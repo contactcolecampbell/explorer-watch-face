@@ -56,7 +56,7 @@ module Fields {
     var _pulseOx as Number? = null;     // %
     var _pressure as Float? = null;     // pascals
 
-    // Battery days estimate. The FR55 has no System.Stats.batteryInDays, so the face learns the
+    // Battery days estimate (shown in hours under 2 days). The FR55 has no System.Stats.batteryInDays, so the face learns the
     // drain rate itself: [anchorEpoch, anchorPercent, ratePerDay or -1] in Storage. The anchor
     // resets while charging; a rate needs at least 12 h and a 2 % drop; the window slides after
     // 3 days so the estimate follows recent use.
@@ -276,7 +276,7 @@ module Fields {
                 var level = stats.battery / 100.0;
                 var d = (stats has :batteryInDays && stats.batteryInDays != null) ? stats.batteryInDays : _batteryDays;
                 if (d != null) {
-                    return [Icons.BATTERY, d < 1.0 ? "<1d" : d.toNumber().format("%d") + "d", level, false];
+                    return [Icons.BATTERY, Fmt.batteryLeft(d), level, false];
                 }
                 return [Icons.BATTERY, stats.battery.toNumber().format("%d") + "%", level, false];
             }

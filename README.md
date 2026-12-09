@@ -26,11 +26,11 @@ sample data.*
   twilight separately: "1h20m until dawn", "Twilight for 34m", "4h40m until dusk", "Dusk for
   19m".
 - **Sun times, date and weather.** Civil dawn and dusk (the default) or sunrise and sunset.
-- **Up to six data fields** in two rows of three, each row centred on what it holds: heart
-  rate, resting heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %,
-  distance, calories, active minutes, floors, altitude, battery days or %, notifications,
-  temperature, feels like, today's high and low, chance of rain, humidity, wind, pressure,
-  sunrise, sunset, day length change or moon.
+- **Up to six data fields** in two rows of three, each row centred on what it holds: heart rate,
+  resting heart rate, Body Battery, stress, Pulse Ox, recovery time, steps, step goal %,
+  distance, calories, active minutes, floors, altitude, battery days (hours under 2 days) or %,
+  notifications, temperature, feels like, today's high and low, chance of rain, humidity, wind,
+  pressure, sunrise, sunset, day length change or moon.
 - **24-hour time with a leading zero** by default (09:05), or 24-hour without it, 12-hour, or
   whatever the watch is set to.
 - **Seconds after a wrist raise**, then gone again to save battery.

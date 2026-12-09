@@ -109,7 +109,8 @@ zone, so travel and DST work.
 - Sun maths runs once per day. Weather, body battery, stress and the other history reads happen
   at most every 5 minutes. Settings are cached until they change.
 - Battery days come from `System.Stats.batteryInDays` where the watch has it. Otherwise the face
-  learns the drain rate itself (`Fields.batteryEstimate`).
+  learns the drain rate itself (`Fields.batteryEstimate`). Under 2 days the field shows hours
+  instead (`47h`, then `<1h`).
 
 Measured in the simulator (debug build, memory used of the face's limit): Forerunner 55 76 of
 94 kB, with 41.8 kB free when the frame is made against the 38 kB it needs (frame plus 16 kB); Forerunner 245 52 of 94 kB; fēnix 6 53 of 110 kB; fēnix 6X Pro 53 of 127 kB; fēnix 7,

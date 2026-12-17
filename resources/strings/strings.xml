@@ -38,7 +38,7 @@
     <string id="CRed">Red</string>
     <string id="CMagenta">Magenta</string>
     <string id="StepStyleTitle">Step goal</string>
-    <string id="StepsClock">Fill the digits (1x, 2x after each goal)</string>
+    <string id="StepsClock">Fill the digits (0.1x, 1.0x, 2.5x of the goal)</string>
     <string id="StepsOff">Off</string>
     <string id="ShowSecondsTitle">Seconds after a wrist raise</string>
 

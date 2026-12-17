@@ -196,6 +196,21 @@ function batteryEstimateLearnsRate(logger as Test.Logger) as Boolean {
     return ok;
 }
 
+// Step goal multiple: one decimal, cut down, nothing under 0.1x.
+(:test)
+function goalMultipleOneDecimal(logger as Test.Logger) as Boolean {
+    var got = [Fmt.goalMultiple(0.05), Fmt.goalMultiple(0.1), Fmt.goalMultiple(0.99), Fmt.goalMultiple(1.0),
+               Fmt.goalMultiple(1.57), Fmt.goalMultiple(12.34)];
+    var want = ["", "0.1x", "0.9x", "1.0x", "1.5x", "12.3x"];
+    for (var i = 0; i < want.size(); i++) {
+        if (!got[i].equals(want[i])) {
+            logger.error("got " + got + " want " + want);
+            return false;
+        }
+    }
+    return true;
+}
+
 // Battery time left: whole days from 2 days up, whole hours below that.
 (:test)
 function batteryLeftSwitchesToHours(logger as Test.Logger) as Boolean {

@@ -9,7 +9,7 @@ Forerunner 55 (208×208, 8 colours) and scales to the bigger round MIP screens.
              · · · ☀ · · ·           ring: 24 hours, noon at the top, sun or moon at the time
           SAT 5     ☁ 21°            date and weather
          ▲06:42      ▼17:58          sun times (sunrise/sunset or civil dawn/dusk)
-     1x      21:47      34           time; goals met on the left, seconds on the right
+     1.0x     21:47      34           time; goals met on the left, seconds on the right
         4h40m until dark             smart countdown
         ♥ 62   ⚡ 88   ▭ 7d           fields 1-3 (upper row)
               👣 8.4k                 fields 4-6 (bottom row)
@@ -85,7 +85,7 @@ now, so a dusk that runs past midnight still counts. Edge cases:
 The time is drawn in its colour, then drawn again in the next colour, clipped to the bottom
 share of the digits (steps ÷ goal). After each goal the digits refill in the next colour: time
 colour, accent colour, then green, cyan, magenta, red, yellow and white, skipping repeats. The
-number of goals met (1x, 2x...) sits left of the time.
+number of goals met (0.1x up, one decimal: 0.5x, 1.0x, 2.5x) sits left of the time.
 
 ## Location
 

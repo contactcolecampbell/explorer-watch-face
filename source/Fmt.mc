@@ -49,6 +49,16 @@ module Fmt {
         return h < 1 ? "<1h" : h.format("%d") + "h";
     }
 
+    // Step goals met as a multiple with one decimal, cut down rather than rounded so "1.0x"
+    // only shows once the goal is met: 0.1x, 0.9x, 1.0x, 2.5x. Empty below 0.1.
+    function goalMultiple(ratio as Float) as String {
+        var tenths = (ratio * 10.0).toNumber();
+        if (tenths < 1) {
+            return "";
+        }
+        return (tenths / 10).format("%d") + "." + (tenths % 10).format("%d") + "x";
+    }
+
     // "+1m42s", "-58s"
     function signedDuration(sec as Number) as String {
         var sign = sec < 0 ? "-" : "+";

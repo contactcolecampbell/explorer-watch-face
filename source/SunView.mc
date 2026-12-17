@@ -260,7 +260,7 @@ class SunView extends WatchUi.WatchFace {
 
     // The time. With the "fill the clock" step style, the digits fill from the bottom as the
     // day's steps near the goal; after each goal they refill in the next colour, and the number
-    // of goals met (1x, 2x...) shows to the left of the time in the clock's colour (seconds are
+    // of goals met (0.1x, 0.2x... 1.0x, 2.5x) shows to the left of the time in the clock's colour (seconds are
     // on the right).
     private function drawTime(dc as Graphics.Dc, clock as System.ClockTime) as Void {
         var text = Fmt.clock(clock.hour, clock.min);
@@ -278,8 +278,9 @@ class SunView extends WatchUi.WatchFace {
         var cols = lapColors(lap);
         dc.setColor(cols[0], Graphics.COLOR_TRANSPARENT);
         dc.drawText(_cx, ty, _timeFont, text, just);
-        if (lap >= 1) {
-            sideText(dc, lap.format("%d") + "x", false, tw, ty, cols[0]);
+        var multiple = Fmt.goalMultiple(ratio);
+        if (multiple.length() > 0) {
+            sideText(dc, multiple, false, tw, ty, cols[0]);
         }
         var box = digitBox(dc, ty);
         var h = ((box[1] - box[0]) * (ratio - lap)).toNumber();

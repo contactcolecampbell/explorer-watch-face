@@ -53,7 +53,7 @@ or morning, and a clock that fills with your steps.
 > current phase at night. Coming rain is marked hour by hour in cyan, and snow in white.
 >
 > The time is big and bold for easy reading at night, and its digits fill up as you walk towards
-> your step goal. Each time you reach it they refill in a new colour, with 1x, 2x... beside the
+> your step goal. Each time you reach it they refill in a new colour, with your progress (0.1x, 1.0x, 2.5x...) beside the
 > time.
 >
 > One line under the time counts down to the next change of light: "4h40m until dark" by day,
@@ -96,6 +96,7 @@ or morning, and a clock that fills with your steps.
 | Beta | 1.0.0 | First beta. |
 | Beta | 1.0.1 | Data fields in the face's own font. Countdown in two or four phases, with a choice of where day and night change. |
 | Beta | 1.0.2 | The two-phase countdown reads "4h40m until dark" and "9h20m until morning", wherever you set the day to start and end. The battery field shows hours instead of days when less than 2 days are left. |
+| Beta | 1.0.3 | The step goal count beside the clock shows your progress from 0.1x, with one decimal (0.4x, 1.0x, 2.5x). |
 | Release | 1.0.0 | First release. |
 
 **Screenshots** (each under the store's 150 KB limit): `docs/screenshots/explorer-watch.png` (on

@@ -122,7 +122,7 @@ bit Color".
 
 | Field | Value |
 |---|---|
-| Version | 1.0.0 for each app's first upload, raised on every upload (the beta is at 1.0.2) |
+| Version | 1.0.0 for each app's first upload, raised on every upload (the beta is at 1.0.3) |
 | Price | Free; no in-app purchases or trial |
 | Languages | English |
 | Website / source | https://github.com/contactcolecampbell/explorer-watch-face |

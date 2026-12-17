@@ -9,10 +9,10 @@ Forerunner 55 (208×208, 8 colours) and scales to the bigger round MIP screens.
              · · · ☀ · · ·           ring: 24 hours, noon at the top, sun or moon at the time
           SAT 5     ☁ 21°            date and weather
          ▲06:42      ▼17:58          sun times (sunrise/sunset or civil dawn/dusk)
-     1.0x     21:47      34           time; goals met on the left, seconds on the right
+              21:47      34           time; seconds on the right
         4h40m until dark             smart countdown
         ♥ 62   ⚡ 88   ▭ 7d           fields 1-3 (upper row)
-              👣 8.4k                 fields 4-6 (bottom row)
+           👣 3222 0.6x               fields 4-6 (bottom row); goal multiple after the steps
 ```
 
 Row positions are in `SunView.mc`, in pixels of the 208 px design; `y()` and `px()` scale them
@@ -84,8 +84,15 @@ now, so a dusk that runs past midnight still counts. Edge cases:
 
 The time is drawn in its colour, then drawn again in the next colour, clipped to the bottom
 share of the digits (steps ÷ goal). After each goal the digits refill in the next colour: time
-colour, accent colour, then green, cyan, magenta, red, yellow and white, skipping repeats. The
-number of goals met (0.1x up, one decimal: 0.5x, 1.0x, 2.5x) sits left of the time.
+colour, accent colour, then green, cyan, magenta, red, yellow and white, skipping repeats.
+
+The steps as a multiple of the goal (`Fmt.goalMultiple`: one decimal from 0.1x, cut down so 1.0x
+only shows once the goal is met) follow the step count in the steps field, in the colour of the
+goals already met: `3222 0.6x`. `SunView.drawFieldRow` adds them only when the whole row still
+fits, so a full row keeps its fields and loses the multiple; with no steps field on the face it
+isn't shown. It can't sit beside the time like the seconds: in Oswald the time is 122 to 166 px
+wide on the 208 px screen, which leaves 8 to 30 px inside the ring and rain marks, and `0.6x` is about 28 px
+wide in the seconds' font.
 
 ## Location
 

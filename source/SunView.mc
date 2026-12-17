@@ -24,7 +24,8 @@ class SunView extends WatchUi.WatchFace {
     private const ROW_B_Y = 174;     // fields 4-6
     private const FIELD_GAP = 12;    // between neighbouring fields of a row
     private const FIELD_GAP_MIN = 6; // tighter gap when a row is too wide for the screen
-    private const SIDE_DY = 20;      // seconds and goal count sit this far below the time's centre
+    private const GOAL_GAP = 5;      // between the step count and the goal multiple after it
+    private const SIDE_DY = 20;      // the seconds sit this far below the time's centre
     private const FRAME_HEADROOM = 16384;   // memory to keep free for drawing after the frame
 
     // Palette colours (see SkyRing).
@@ -47,6 +48,8 @@ class SunView extends WatchUi.WatchFace {
     private var _s as Float = 1.0;
     private var _awake as Boolean = false;   // high-power mode after a wrist raise
     private var _timeW as Number = 150;      // width of the time, for the seconds beside it
+    private var _goalText as String = "";    // step goal multiple ("0.6x"), shown after the step count
+    private var _goalColor as Number = 0xFFFFFF;
 
     function initialize() {
         WatchFace.initialize();
@@ -178,7 +181,7 @@ class SunView extends WatchUi.WatchFace {
         if (!_awake || !Settings.showSeconds()) {
             return;
         }
-        sideText(dc, clock.sec.format("%02d"), true, _timeW, y(TIME_Y), Device.SECONDARY);
+        sideText(dc, clock.sec.format("%02d"), _timeW, y(TIME_Y), Device.SECONDARY);
     }
 
     function onExitSleep() as Void {
@@ -259,15 +262,16 @@ class SunView extends WatchUi.WatchFace {
     }
 
     // The time. With the "fill the clock" step style, the digits fill from the bottom as the
-    // day's steps near the goal; after each goal they refill in the next colour, and the number
-    // of goals met (0.1x, 0.2x... 1.0x, 2.5x) shows to the left of the time in the clock's colour (seconds are
-    // on the right).
+    // day's steps near the goal, and after each goal they refill in the next colour. The steps
+    // as a multiple of the goal (0.1x, 0.6x, 1.0x, 2.5x) are kept for the steps field, which
+    // shows them after the step count in the clock's colour: there's no room beside the time.
     private function drawTime(dc as Graphics.Dc, clock as System.ClockTime) as Void {
         var text = Fmt.clock(clock.hour, clock.min);
         var tw = dc.getTextWidthInPixels(text, _timeFont);
         var ty = y(TIME_Y);
         var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         _timeW = tw;
+        _goalText = "";
         var ratio = Settings.stepStyle() != Settings.STEPS_OFF ? stepRatio() : null;
         if (ratio == null) {
             dc.setColor(Settings.timeColor(), Graphics.COLOR_TRANSPARENT);
@@ -278,10 +282,8 @@ class SunView extends WatchUi.WatchFace {
         var cols = lapColors(lap);
         dc.setColor(cols[0], Graphics.COLOR_TRANSPARENT);
         dc.drawText(_cx, ty, _timeFont, text, just);
-        var multiple = Fmt.goalMultiple(ratio);
-        if (multiple.length() > 0) {
-            sideText(dc, multiple, false, tw, ty, cols[0]);
-        }
+        _goalText = Fmt.goalMultiple(ratio);
+        _goalColor = cols[0];
         var box = digitBox(dc, ty);
         var h = ((box[1] - box[0]) * (ratio - lap)).toNumber();
         if (h <= 0) {
@@ -293,11 +295,11 @@ class SunView extends WatchUi.WatchFace {
         dc.clearClip();
     }
 
-    // Small text beside the time: seconds on the right, goals met on the left. It stays inside
-    // the rain marks when there's room and never covers the digits. A black backing stops a rain
-    // mark under it from running into the text.
-    private function sideText(dc as Graphics.Dc, text as String, right as Boolean, tw as Number,
-                              ty as Number, color as Number) as Void {
+    // Small text right of the time, for the seconds. It stays inside the rain marks when there's
+    // room and never covers the digits. A black backing stops a rain mark under it from running
+    // into the text.
+    private function sideText(dc as Graphics.Dc, text as String, tw as Number, ty as Number,
+                              color as Number) as Void {
         var dims = dc.getTextDimensions(text, Graphics.FONT_XTINY);
         var w = dims[0];
         var h = dims[1];
@@ -312,7 +314,7 @@ class SunView extends WatchUi.WatchFace {
         if (x < tw / 2 + 1) {
             x = tw / 2 + 1;
         }
-        var left = right ? _cx + x : _cx - x - w;
+        var left = _cx + x;
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.fillRectangle(left - 1, yy - h / 2, w + 2, h);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
@@ -451,7 +453,8 @@ class SunView extends WatchUi.WatchFace {
     // Draws one row of fields centred on the screen, in the face's small Oswald font (the system
     // fonts' zero looks like a capital O). It uses wide gaps if the row fits inside the ring at
     // that height, then tight gaps; if it's still too wide, it leaves out its last field and tries
-    // again, so nothing runs off the screen.
+    // again, so nothing runs off the screen. The step goal multiple follows the step count as
+    // part of the steps field, but only when the whole row still fits with it.
     private function drawFieldRow(dc as Graphics.Dc, ids as Array<Number>, y as Number, now as Number) as Void {
         var n = ids.size();
         if (n == 0) {
@@ -465,6 +468,17 @@ class SunView extends WatchUi.WatchFace {
         var avail = rowWidth(y, dc.getFontHeight(_smallFont));
         var wide = px(FIELD_GAP);
         var tight = px(FIELD_GAP_MIN);
+        var goalAt = _goalText.length() > 0 ? ids.indexOf(Fields.STEPS) : -1;
+        var goalW = 0;
+        if (goalAt >= 0) {
+            goalW = px(GOAL_GAP) + dc.getTextWidthInPixels(_goalText, _smallFont);
+            if (span(widths, tight, n) + goalW > avail) {
+                goalAt = -1;
+                goalW = 0;
+            } else {
+                widths[goalAt] += goalW;
+            }
+        }
         var gap = wide;
         while (n > 1 && span(widths, wide, n) > avail) {
             if (span(widths, tight, n) <= avail) {
@@ -475,7 +489,14 @@ class SunView extends WatchUi.WatchFace {
         }
         var x = _cx - span(widths, gap, n) / 2;
         for (var k = 0; k < n; k++) {
-            drawRead(dc, ids[k], reads[k], x + widths[k] / 2, y, _smallFont);
+            if (k == goalAt) {
+                drawRead(dc, ids[k], reads[k], x + (widths[k] - goalW) / 2, y, _smallFont);
+                dc.setColor(_goalColor, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(x + widths[k], y, _smallFont, _goalText,
+                            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+            } else {
+                drawRead(dc, ids[k], reads[k], x + widths[k] / 2, y, _smallFont);
+            }
             x += widths[k] + gap;
         }
     }

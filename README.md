@@ -19,7 +19,8 @@ sample data.*
 - **Rain and snow on the ring.** A cyan dash for each coming hour with a 50 % chance of rain or
   more, white for snow, read from the forecast your phone sends to the watch.
 - **Step goal in the clock.** The digits fill from the bottom as you near your step goal. After
-  each goal they refill in the next colour, with your progress (0.1x, 0.5x, 1.0x, 2.5x...) beside the time.
+  each goal they refill in the next colour, and the steps field shows your progress as a
+  multiple of the goal (0.6x, 1.0x, 2.5x) after the step count.
 - **Smart countdown.** One line that counts down to the next change of light: "4h40m until
   dark" by day, "9h20m until morning" at night. You choose where light and dark change: at
   sunrise and sunset, or at civil, nautical or astronomical twilight. Four phases counts the
